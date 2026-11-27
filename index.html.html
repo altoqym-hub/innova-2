@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INNOVA — Learn to Code. Build with AI.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg-0:#0B0F0D;
+  --bg-1:#111815;
+  --bg-2:#141C18;
+  --line:#223028;
+  --line-soft:#1A2420;
+  --green:#22C55E;
+  --green-bright:#39FF88;
+  --text-hi:#F3F6F4;
+  --text-lo:#9FB3A8;
+  --text-faint:#5E7268;
+  --danger:#F87171;
+  --warn:#FBBF24;
+  --radius-s:10px;
+  --radius-m:16px;
+  --radius-l:24px;
+  --font-ui:'Inter',system-ui,-apple-system,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --shell-max:1240px;
+  color-scheme: dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="light"]{
+  --bg-0:#F5F8F6;
+  --bg-1:#FFFFFF;
+  --bg-2:#EEF3F0;
+  --line:#D8E3DC;
+  --line-soft:#E4ECE7;
+  --text-hi:#0E1512;
+  --text-lo:#3E4C46;
+  --text-faint:#7C8B84;
+  color-scheme: light;
+}
+html{scroll-padding-top:84px; scroll-behavior:smooth;}
+*,*::before,*::after{box-sizing:inherit;}
+body{
+  margin:0;
+  background:var(--bg-0);
+  color:var(--text-hi);
+  font-family:var(--font-ui);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+  min-height:100%;
+}
+img,svg{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:var(--shell-max);margin:0 auto;padding:0 28px;}
+.scrollx{overflow-x:auto;}
+::selection{background:rgba(34,197,94,.35);}
+
+/* focus visibility */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--green-bright);
+  outline-offset:2px;
+  border-radius:6px;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
+
+/* ============ TYPE ============ */
+h1,h2,h3,h4{font-family:var(--font-ui);margin:0;letter-spacing:-0.01em;}
+.h1{font-size:clamp(2.4rem,5.4vw,4.2rem);font-weight:800;line-height:1.05;}
+.h2{font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:700;line-height:1.15;}
+.h3{font-size:1.2rem;font-weight:700;}
+.eyebrow-free{color:var(--text-lo);font-size:1.05rem;max-width:56ch;}
+.mono{font-family:var(--font-mono);}
+.section{padding:96px 0;border-top:1px solid var(--line-soft);}
+.section-head{max-width:640px;margin-bottom:44px;}
+.section-head p{margin-top:12px;}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 22px;border-radius:999px;font-weight:600;font-size:0.95rem;
+  border:1px solid transparent; transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97);}
+.btn-solid{
+  background:linear-gradient(180deg,var(--green-bright),var(--green));
+  color:#062411;
+  box-shadow:0 0 0 1px rgba(34,197,94,.4), 0 8px 24px -8px rgba(34,197,94,.55);
+}
+.btn-solid:hover{box-shadow:0 0 0 1px rgba(57,255,136,.6), 0 10px 30px -6px rgba(57,255,136,.55);}
+.btn-outline{
+  background:transparent;border-color:var(--line);color:var(--text-hi);
+}
+.btn-outline:hover{border-color:var(--green);color:var(--green-bright);}
+.btn-ghost{background:var(--bg-2);color:var(--text-hi);border-color:var(--line-soft);}
+.btn-ghost:hover{border-color:var(--green);}
+.btn-sm{padding:8px 16px;font-size:0.82rem;}
+.btn-block{width:100%;}
+.icon-btn{
+  width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--bg-2);border:1px solid var(--line-soft);color:var(--text-lo);position:relative;
+}
+.icon-btn:hover{color:var(--green-bright);border-color:var(--green);}
+
+/* ============ NAV ============ */
+header{
+  position:sticky;top:0;z-index:100;
+  padding-top:env(safe-area-inset-top,0px);
+  background:color-mix(in srgb, var(--bg-0) 88%, transparent);
+  backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav{display:flex;align-items:center;gap:28px;height:74px;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;margin-right:8px;flex-shrink:0;}
+.brand-mark{width:34px;height:34px;flex-shrink:0;}
+.nav-links{display:flex;align-items:center;gap:22px;flex:1;}
+.nav-links a{font-size:0.92rem;color:var(--text-lo);font-weight:500;padding:6px 2px;position:relative;}
+.nav-links a:hover{color:var(--text-hi);}
+.nav-links a.active{color:var(--green-bright);}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.nav-toggle{display:none;background:none;border:none;color:var(--text-hi);padding:6px;}
+.search-mini{
+  display:flex;align-items:center;gap:8px;background:var(--bg-2);border:1px solid var(--line-soft);
+  border-radius:999px;padding:8px 14px;color:var(--text-faint);font-size:0.85rem;min-width:200px;
+}
+.search-mini input{background:none;border:none;color:var(--text-hi);font-size:0.85rem;width:100%;outline:none;}
+@media (max-width:980px){
+  .nav-links,.search-mini{display:none;}
+  .nav-toggle{display:inline-flex;}
+}
+
+/* mobile drawer */
+.drawer{
+  position:fixed;inset:0;z-index:200;background:var(--bg-0);transform:translateX(100%);
+  transition:transform .28s ease; padding:calc(20px + env(safe-area-inset-top,0px)) 24px 24px;
+  overflow-y:auto;
+}
+.drawer.open{transform:translateX(0);}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;}
+.drawer a{display:block;padding:14px 0;font-size:1.1rem;border-bottom:1px solid var(--line-soft);color:var(--text-hi);}
+
+/* ============ HERO ============ */
+.hero{padding:72px 0 100px;position:relative;overflow:hidden;}
+.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+.hero-copy p{color:var(--text-lo);font-size:1.08rem;max-width:52ch;margin:20px 0 32px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;}
+.hero-stats div{display:flex;flex-direction:column;}
+.hero-stats strong{font-size:1.5rem;font-weight:800;color:var(--green-bright);}
+.hero-stats span{font-size:0.82rem;color:var(--text-faint);}
+
+.terminal{
+  background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius-m);
+  box-shadow:0 0 0 1px rgba(34,197,94,.08), 0 30px 60px -20px rgba(0,0,0,.6), 0 0 60px -20px rgba(34,197,94,.25);
+  overflow:hidden;
+}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line-soft);background:var(--bg-2);}
+.term-dot{width:10px;height:10px;border-radius:50%;}
+.term-title{margin-left:8px;font-size:0.78rem;color:var(--text-faint);font-family:var(--font-mono);}
+.term-body{padding:22px 22px 26px;font-family:var(--font-mono);font-size:0.86rem;line-height:1.75;min-height:280px;}
+.term-body .c1{color:#8B9E94;}
+.term-body .c2{color:var(--green-bright);}
+.term-body .c3{color:#7DD3FC;}
+.term-body .c4{color:var(--warn);}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--green-bright);vertical-align:text-bottom;animation:blink 1s steps(1) infinite;box-shadow:0 0 8px var(--green-bright);}
+@keyframes blink{50%{opacity:0;}}
+.typeline{overflow:hidden;white-space:nowrap;width:0;animation:type 1.4s steps(40,end) forwards;}
+.typeline.d1{animation-delay:.2s;}
+.typeline.d2{animation-delay:1.7s;}
+.typeline.d3{animation-delay:2.7s;}
+.typeline.d4{animation-delay:3.6s;}
+@keyframes type{to{width:100%;}}
+@media (prefers-reduced-motion: reduce){
+  .typeline{width:auto;animation:none;}
+}
+
+/* ============ CARDS ============ */
+.grid{display:grid;gap:20px;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+@media (max-width:1080px){.grid-4{grid-template-columns:repeat(2,1fr);} .grid-3{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:640px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr;}}
+
+.card{
+  background:var(--bg-1);border:1px solid var(--line-soft);border-radius:var(--radius-m);
+  padding:22px;position:relative;transition:border-color .15s ease;
+}
+.card:hover{border-color:var(--line);}
+
+.lang-card .lang-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.lang-icon{width:44px;height:44px;border-radius:12px;background:var(--bg-2);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:700;font-size:1.05rem;color:var(--green-bright);border:1px solid var(--line-soft);}
+.diff{font-size:0.7rem;padding:4px 10px;border-radius:999px;font-weight:600;border:1px solid var(--line-soft);color:var(--text-lo);}
+.diff.beginner{color:var(--green-bright);border-color:rgba(57,255,136,.3);}
+.diff.intermediate{color:var(--warn);border-color:rgba(251,191,36,.3);}
+.diff.advanced{color:var(--danger);border-color:rgba(248,113,113,.3);}
+.lang-card h4{margin-bottom:6px;}
+.lang-card p{color:var(--text-lo);font-size:0.86rem;margin:0 0 16px;min-height:40px;}
+.progress-track{height:6px;border-radius:999px;background:var(--bg-2);overflow:hidden;margin-bottom:8px;border:1px solid var(--line-soft);}
+.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--green-bright));box-shadow:0 0 10px rgba(57,255,136,.5);}
+.progress-label{font-size:0.74rem;color:var(--text-faint);display:flex;justify-content:space-between;margin-bottom:14px;}
+.bookmark-btn{background:none;border:none;color:var(--text-faint);padding:4px;}
+.bookmark-btn.saved{color:var(--green-bright);}
+
+/* AI topics */
+.ai-topic{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line-soft);}
+.ai-topic:last-child{border-bottom:none;}
+.ai-num{font-family:var(--font-mono);font-size:0.8rem;color:var(--green-bright);width:28px;flex-shrink:0;padding-top:3px;}
+.ai-topic h4{margin-bottom:4px;}
+.ai-topic p{color:var(--text-lo);font-size:0.9rem;margin:0;max-width:60ch;}
+.ai-split{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:start;}
+@media (max-width:900px){.ai-split{grid-template-columns:1fr;}}
+.ai-visual{background:var(--bg-1);border:1px solid var(--line-soft);border-radius:var(--radius-m);padding:26px;}
+.chip{display:inline-block;padding:6px 12px;border-radius:8px;background:var(--bg-2);border:1px solid var(--line-soft);font-family:var(--font-mono);font-size:0.75rem;color:var(--green-bright);margin:0 6px 6px 0;}
+
+/* Tabs */
+.tabbar{display:flex;gap:6px;background:var(--bg-2);border:1px solid var(--line-soft);border-radius:999px;padding:4px;width:fit-content;margin-bottom:32px;flex-wrap:wrap;}
+.tabbar button{background:none;border:none;padding:9px 18px;border-radius:999px;font-size:0.86rem;font-weight:600;color:var(--text-lo);}
+.tabbar button.active{background:linear-gradient(180deg,var(--green-bright),var(--green));color:#062411;}
+.tabpanel{display:none;}
+.tabpanel.active{display:block;}
+
+/* Course cards */
+.course-card{display:flex;flex-direction:column;height:100%;}
+.course-card .meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px;font-size:0.78rem;color:var(--text-faint);}
+.meta span{display:flex;align-items:center;gap:5px;}
+.course-card p{color:var(--text-lo);font-size:0.88rem;flex:1;margin:0 0 16px;}
+
+/* Dashboard */
+.dash-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;}
+@media (max-width:980px){.dash-grid{grid-template-columns:1fr;}}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px;}
+@media (max-width:760px){.stat-row{grid-template-columns:repeat(2,1fr);}}
+.stat-card{background:var(--bg-1);border:1px solid var(--line-soft);border-radius:var(--radius-m);padding:20px;}
+.stat-card .num{font-size:1.7rem;font-weight:800;color:var(--text-hi);}
+.stat-card .lbl{font-size:0.8rem;color:var(--text-faint);margin-top:4px;}
+.ring-wrap{display:flex;align-items:center;gap:18px;}
+.streak-cal{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap;}
+.streak-day{width:26px;height:26px;border-radius:7px;background:var(--bg-2);border:1px solid var(--line-soft);}
+.streak-day.on{background:linear-gradient(180deg,var(--green-bright),var(--green));box-shadow:0 0 8px rgba(57,255,136,.5);border-color:transparent;}
+.course-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-soft);}
+.course-row:last-child{border-bottom:none;}
+.course-row .cr-icon{width:38px;height:38px;border-radius:10px;background:var(--bg-2);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:0.8rem;color:var(--green-bright);flex-shrink:0;}
+.course-row .cr-body{flex:1;min-width:0;}
+.course-row .cr-title{font-weight:600;font-size:0.92rem;}
+.leader-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:0.9rem;}
+.leader-row:last-child{border-bottom:none;}
+.leader-rank{width:22px;color:var(--text-faint);font-family:var(--font-mono);font-size:0.82rem;}
+.leader-row.me{color:var(--green-bright);font-weight:700;}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--bg-2);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;}
+
+/* Playground */
+.pg-shell{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line-soft);border-radius:var(--radius-m);overflow:hidden;background:var(--bg-1);}
+@media (max-width:860px){.pg-shell{grid-template-columns:1fr;}}
+.pg-col{display:flex;flex-direction:column;min-height:380px;}
+.pg-col + .pg-col{border-left:1px solid var(--line-soft);}
+@media (max-width:860px){.pg-col + .pg-col{border-left:none;border-top:1px solid var(--line-soft);}}
+.pg-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line-soft);background:var(--bg-2);gap:10px;flex-wrap:wrap;}
+.pg-head select{background:var(--bg-1);color:var(--text-hi);border:1px solid var(--line-soft);border-radius:8px;padding:6px 10px;font-family:var(--font-mono);font-size:0.8rem;}
+.code-area{flex:1;background:var(--bg-1);color:var(--text-hi);border:none;resize:none;font-family:var(--font-mono);font-size:0.86rem;padding:18px;line-height:1.7;outline:none;}
+.console{flex:1;background:#070A08;color:#B9F5CE;font-family:var(--font-mono);font-size:0.84rem;padding:18px;overflow-y:auto;white-space:pre-wrap;}
+:root[data-theme="light"] .console{background:#0B0F0D;color:#9BEBB9;}
+.pg-actions{display:flex;gap:8px;}
+
+/* Assistant chip inline */
+.assist-note{display:flex;gap:12px;align-items:flex-start;background:var(--bg-2);border:1px solid var(--line-soft);border-radius:var(--radius-s);padding:14px 16px;margin-top:16px;font-size:0.86rem;color:var(--text-lo);}
+.assist-note strong{color:var(--green-bright);}
+
+/* Projects */
+.project-card .tech{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px;}
+.project-card .tech span{font-family:var(--font-mono);font-size:0.7rem;background:var(--bg-2);border:1px solid var(--line-soft);padding:3px 9px;border-radius:6px;color:var(--text-lo);}
+
+/* Resources */
+.res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+@media (max-width:760px){.res-grid{grid-template-columns:1fr;}}
+.res-card{display:flex;gap:16px;align-items:flex-start;}
+.res-card .ri{width:46px;height:46px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--green-bright);}
+
+/* CTA band */
+.cta-band{
+  border-radius:var(--radius-l);padding:56px 48px;
+  background:radial-gradient(circle at 20% 20%, rgba(34,197,94,.18), transparent 55%), var(--bg-1);
+  border:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;
+}
+@media (max-width:700px){.cta-band{padding:36px 26px;}}
+
+/* Footer */
+footer{border-top:1px solid var(--line-soft);padding:56px 0 40px;color:var(--text-faint);}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px;margin-bottom:40px;}
+@media (max-width:860px){.foot-grid{grid-template-columns:repeat(2,1fr);}}
+.foot-grid h5{color:var(--text-hi);font-size:0.86rem;margin-bottom:14px;}
+.foot-grid a{display:block;font-size:0.85rem;padding:6px 0;color:var(--text-faint);}
+.foot-grid a:hover{color:var(--green-bright);}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:0.8rem;border-top:1px solid var(--line-soft);padding-top:24px;}
+
+/* Modals */
+.overlay{position:fixed;inset:0;background:rgba(4,8,6,.7);backdrop-filter:blur(3px);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;}
+.modal{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius-m);padding:32px;width:100%;max-width:400px;position:relative;}
+.modal-close{position:absolute;top:16px;right:16px;}
+.modal .field{margin-bottom:14px;}
+.modal label{display:block;font-size:0.82rem;color:var(--text-lo);margin-bottom:6px;}
+.modal input{width:100%;background:var(--bg-2);border:1px solid var(--line-soft);border-radius:9px;padding:11px 13px;color:var(--text-hi);font-size:0.9rem;}
+
+/* Floating AI assistant */
+.fab{
+  position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));right:24px;z-index:150;
+  width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(180deg,var(--green-bright),var(--green));
+  display:flex;align-items:center;justify-content:center;border:none;
+  box-shadow:0 10px 30px -8px rgba(34,197,94,.7);color:#062411;
+}
+.assist-panel{
+  position:fixed;bottom:calc(92px + env(safe-area-inset-bottom,0px));right:24px;z-index:150;
+  width:340px;max-width:calc(100vw - 32px);max-height:70vh;background:var(--bg-1);border:1px solid var(--line);
+  border-radius:var(--radius-m);display:none;flex-direction:column;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);overflow:hidden;
+}
+.assist-panel.open{display:flex;}
+.assist-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line-soft);background:var(--bg-2);}
+.assist-body{flex:1;overflow-y:auto;padding:16px;font-size:0.86rem;}
+.msg{margin-bottom:14px;max-width:88%;padding:10px 13px;border-radius:12px;line-height:1.5;}
+.msg.bot{background:var(--bg-2);border:1px solid var(--line-soft);}
+.msg.user{background:linear-gradient(180deg,var(--green-bright),var(--green));color:#062411;margin-left:auto;font-weight:500;}
+.assist-quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid var(--line-soft);}
+.assist-quick button{font-size:0.74rem;padding:6px 10px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line-soft);color:var(--text-lo);}
+.assist-quick button:hover{color:var(--green-bright);border-color:var(--green);}
+
+/* Notification dropdown */
+.dropdown{position:relative;}
+.dropdown-panel{position:absolute;right:0;top:50px;width:300px;background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius-m);box-shadow:0 20px 40px -12px rgba(0,0,0,.6);display:none;padding:8px;}
+.dropdown-panel.open{display:block;}
+.dropdown-item{padding:10px 12px;border-radius:9px;font-size:0.84rem;color:var(--text-lo);}
+.dropdown-item:hover{background:var(--bg-2);}
+.dot-badge{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--green-bright);box-shadow:0 0 6px var(--green-bright);}
+
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+/* ---------- RTL / i18n ---------- */
+html[dir="rtl"] body{font-family:'Cairo','Inter',system-ui,sans-serif;}
+html[dir="rtl"] .term-body, html[dir="rtl"] .code-area, html[dir="rtl"] .console, html[dir="rtl"] .mono{direction:ltr;text-align:left;}
+html[dir="rtl"] .nav-links{flex-direction:row-reverse;}
+html[dir="rtl"] .hero-stats,html[dir="rtl"] .hero-actions,html[dir="rtl"] .lang-top,html[dir="rtl"] .meta,html[dir="rtl"] .tech,html[dir="rtl"] .stat-row{direction:rtl;}
+.lang-switch{font-family:var(--font-mono);font-size:0.78rem;font-weight:700;letter-spacing:.02em;}
+
+/* ---------- auth-gated / login options ---------- */
+.oauth-btn{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line-soft);background:var(--bg-2);color:var(--text-hi);font-size:0.88rem;font-weight:600;margin-bottom:10px;}
+.oauth-btn:hover{border-color:var(--green);}
+.oauth-divider{display:flex;align-items:center;gap:10px;color:var(--text-faint);font-size:0.75rem;margin:14px 0;}
+.oauth-divider::before,.oauth-divider::after{content:"";flex:1;height:1px;background:var(--line-soft);}
+.avatar-btn{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,var(--green-bright),var(--green));color:#062411;font-weight:700;font-size:0.82rem;display:flex;align-items:center;justify-content:center;border:none;flex-shrink:0;}
+.profile-menu .dropdown-item{cursor:pointer;}
+
+/* ---------- community / chat ---------- */
+.locked-box{text-align:center;padding:64px 24px;border:1px dashed var(--line);border-radius:var(--radius-m);background:var(--bg-1);}
+.locked-box .lock-ic{width:52px;height:52px;border-radius:50%;background:var(--bg-2);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:var(--green-bright);}
+.chat-shell{display:flex;flex-direction:column;height:420px;border:1px solid var(--line-soft);border-radius:var(--radius-m);background:var(--bg-1);overflow:hidden;}
+.chat-log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;}
+.chat-msg{display:flex;gap:10px;max-width:80%;}
+.chat-msg.me{margin-left:auto;flex-direction:row-reverse;}
+html[dir="rtl"] .chat-msg.me{margin-left:0;margin-right:auto;}
+.chat-bubble{background:var(--bg-2);border:1px solid var(--line-soft);border-radius:12px;padding:9px 13px;font-size:0.87rem;}
+.chat-msg.me .chat-bubble{background:linear-gradient(180deg,var(--green-bright),var(--green));color:#062411;border-color:transparent;}
+.chat-name{font-size:0.72rem;color:var(--text-faint);margin-bottom:3px;}
+.chat-input-row{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line-soft);background:var(--bg-2);}
+.chat-input-row input{flex:1;background:var(--bg-1);border:1px solid var(--line-soft);border-radius:999px;padding:9px 15px;color:var(--text-hi);font-size:0.86rem;}
+.group-row,.review-row{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line-soft);}
+.group-row:last-child,.review-row:last-child{border-bottom:none;}
+.group-row .gr-icon{width:42px;height:42px;border-radius:11px;background:var(--bg-2);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--green-bright);}
+.group-row .gr-body{flex:1;}
+.group-row .gr-body .gname{font-weight:600;font-size:0.92rem;}
+.group-row .gr-body .gmeta{font-size:0.78rem;color:var(--text-faint);}
+
+/* ---------- accordion (interview prep) ---------- */
+.accordion-item{border-bottom:1px solid var(--line-soft);}
+.accordion-item:last-child{border-bottom:none;}
+.accordion-q{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;padding:18px 4px;text-align:left;font-weight:600;color:var(--text-hi);font-size:0.95rem;}
+html[dir="rtl"] .accordion-q{text-align:right;}
+.accordion-q svg{transition:transform .2s ease;flex-shrink:0;color:var(--text-faint);}
+.accordion-item.open .accordion-q svg{transform:rotate(180deg);}
+.accordion-a{max-height:0;overflow:hidden;transition:max-height .2s ease;font-size:0.88rem;color:var(--text-lo);}
+.accordion-item.open .accordion-a{max-height:200px;padding-bottom:18px;}
+
+/* ---------- blog / career ---------- */
+.blog-card .blog-tag{font-size:0.72rem;color:var(--green-bright);font-family:var(--font-mono);margin-bottom:10px;display:block;}
+.blog-card h4{margin-bottom:8px;}
+.blog-card p{color:var(--text-lo);font-size:0.87rem;margin:0 0 14px;}
+.roadmap-step{display:flex;gap:12px;padding:10px 0;}
+.roadmap-step .rs-dot{width:9px;height:9px;border-radius:50%;background:var(--green-bright);box-shadow:0 0 6px rgba(57,255,136,.5);margin-top:6px;flex-shrink:0;}
+.roadmap-step:not(:last-child){position:relative;}
+.roadmap-step:not(:last-child)::after{content:"";position:absolute;left:4px;top:20px;bottom:-4px;width:1px;background:var(--line-soft);}
+html[dir="rtl"] .roadmap-step:not(:last-child)::after{left:auto;right:4px;}
+
+/* ---------- goal / friend challenge ---------- */
+.goal-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:0.86rem;}
+.badge-grid{display:flex;gap:10px;flex-wrap:wrap;}
+
+/* ---------- AI Tools grid ---------- */
+.note-band{display:flex;gap:10px;align-items:flex-start;background:var(--bg-2);border:1px solid var(--line-soft);border-radius:var(--radius-s);padding:12px 16px;font-size:0.84rem;color:var(--text-lo);margin-bottom:32px;}
+.grid-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+@media (max-width:1080px){.grid-tools{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:640px){.grid-tools{grid-template-columns:1fr;}}
+.tool-card{display:flex;flex-direction:column;height:100%;}
+.tool-card .ti{width:42px;height:42px;border-radius:11px;background:var(--bg-2);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;color:var(--green-bright);margin-bottom:14px;}
+.tool-card h4{margin-bottom:6px;}
+.tool-card p{color:var(--text-lo);font-size:0.85rem;margin:0 0 16px;flex:1;}
+.flow-strip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:28px;font-family:var(--font-mono);font-size:0.78rem;color:var(--text-faint);}
+.flow-strip span.step{background:var(--bg-2);border:1px solid var(--line-soft);border-radius:999px;padding:5px 12px;color:var(--text-lo);}
+.flow-strip svg{color:var(--text-faint);}
+
+/* ---------- tool modal ---------- */
+.overlay-lg{position:fixed;inset:0;background:rgba(4,8,6,.75);backdrop-filter:blur(3px);z-index:300;display:none;align-items:flex-start;justify-content:center;padding:26px 16px;overflow-y:auto;}
+.overlay-lg.open{display:flex;}
+.modal-lg{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius-m);width:100%;max-width:880px;margin:auto;}
+.modal-lg-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line-soft);background:var(--bg-2);border-radius:var(--radius-m) var(--radius-m) 0 0;}
+.modal-lg-body{padding:22px;}
+.field-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.field-row > div{flex:1;min-width:140px;}
+.field-row label{display:block;font-size:0.8rem;color:var(--text-lo);margin-bottom:6px;}
+.field-row select,.field-row input[type=text]{width:100%;background:var(--bg-2);border:1px solid var(--line-soft);border-radius:9px;padding:10px 12px;color:var(--text-hi);font-size:0.88rem;}
+.ta-full{width:100%;background:var(--bg-2);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;color:var(--text-hi);font-family:var(--font-ui);font-size:0.9rem;resize:vertical;min-height:90px;}
+.ta-code{width:100%;background:var(--bg-2);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;color:var(--text-hi);font-family:var(--font-mono);font-size:0.84rem;resize:vertical;min-height:140px;}
+.check-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+.check-pill{display:flex;align-items:center;gap:7px;background:var(--bg-2);border:1px solid var(--line-soft);border-radius:999px;padding:6px 12px;font-size:0.8rem;color:var(--text-lo);cursor:pointer;}
+.check-pill input{accent-color:var(--green);}
+.code-view{background:#070A08;border:1px solid var(--line-soft);border-radius:10px;padding:16px 18px;font-family:var(--font-mono);font-size:0.82rem;line-height:1.7;overflow-x:auto;white-space:pre;color:#D7E5DE;}
+:root[data-theme="light"] .code-view{background:#0B0F0D;color:#E4EFE9;}
+.code-kw{color:var(--green-bright);}
+.code-str{color:#FBBF24;}
+.code-com{color:#6B7C74;font-style:italic;}
+.code-num{color:#7DD3FC;}
+.code-toolbar{display:flex;justify-content:flex-end;gap:8px;margin:-4px 0 8px;}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media (max-width:700px){.diff-grid{grid-template-columns:1fr;}}
+.diff-col h5{font-size:0.78rem;color:var(--text-faint);margin-bottom:8px;text-transform:none;}
+.explain-line{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:0.86rem;}
+.explain-line:last-child{border-bottom:none;}
+.explain-line .el-code{font-family:var(--font-mono);background:var(--bg-2);border-radius:6px;padding:2px 8px;flex-shrink:0;font-size:0.78rem;color:var(--green-bright);}
+.suggestion-list li{margin-bottom:8px;font-size:0.87rem;color:var(--text-lo);}
+.file-tree-node{padding:6px 10px;border-radius:7px;font-size:0.85rem;font-family:var(--font-mono);cursor:pointer;color:var(--text-lo);display:flex;align-items:center;gap:8px;}
+.file-tree-node:hover{background:var(--bg-2);}
+.file-tree-node.active{background:var(--bg-2);color:var(--green-bright);}
+.plan-phase{border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+.plan-phase h5{font-size:0.9rem;margin-bottom:8px;}
+.plan-phase ul{margin:0;padding-left:18px;}
+html[dir="rtl"] .plan-phase ul{padding-left:0;padding-right:18px;}
+.plan-phase li{font-size:0.85rem;color:var(--text-lo);margin-bottom:4px;}
+.endpoint-row{border:1px solid var(--line-soft);border-radius:9px;padding:10px 14px;margin-bottom:8px;font-family:var(--font-mono);font-size:0.82rem;}
+.endpoint-method{display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.7rem;font-weight:700;margin-right:8px;}
+html[dir="rtl"] .endpoint-method{margin-right:0;margin-left:8px;}
+.m-get{background:rgba(59,130,246,.18);color:#60A5FA;}
+.m-post{background:rgba(34,197,94,.18);color:var(--green-bright);}
+.m-put{background:rgba(251,191,36,.18);color:var(--warn);}
+.m-delete{background:rgba(248,113,113,.18);color:var(--danger);}
+
+/* ---------- workspace / mini IDE ---------- */
+.ws-topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
+.ws-topbar select{background:var(--bg-2);border:1px solid var(--line-soft);border-radius:9px;padding:9px 12px;color:var(--text-hi);font-size:0.86rem;}
+.ws-shell{display:grid;grid-template-columns:230px 1fr;gap:0;border:1px solid var(--line-soft);border-radius:var(--radius-m);overflow:hidden;background:var(--bg-1);min-height:520px;}
+@media (max-width:820px){.ws-shell{grid-template-columns:1fr;}}
+.ws-files{border-right:1px solid var(--line-soft);padding:14px;}
+html[dir="rtl"] .ws-files{border-right:none;border-left:1px solid var(--line-soft);}
+@media (max-width:820px){.ws-files{border-right:none;border-bottom:1px solid var(--line-soft);}}
+.ws-files h5{font-size:0.76rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
+.ws-main{display:flex;flex-direction:column;}
+.ws-tabbar{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line-soft);background:var(--bg-2);flex-wrap:wrap;}
+.ws-tabbar button{background:none;border:none;padding:7px 13px;border-radius:8px;font-size:0.8rem;font-weight:600;color:var(--text-lo);}
+.ws-tabbar button.active{background:var(--bg-1);color:var(--green-bright);}
+.ws-panel{display:none;flex:1;flex-direction:column;padding:16px;overflow:auto;}
+.ws-panel.active{display:flex;}
+.ws-editor-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:var(--font-mono);font-size:0.8rem;color:var(--text-faint);}
+.ws-editor{flex:1;background:var(--bg-2);border:1px solid var(--line-soft);border-radius:10px;padding:14px;font-family:var(--font-mono);font-size:0.85rem;color:var(--text-hi);resize:none;min-height:340px;outline:none;}
+.ws-preview-frame{flex:1;background:#fff;border:1px solid var(--line-soft);border-radius:10px;min-height:340px;}
+.ws-term{flex:1;background:#070A08;border-radius:10px;padding:14px;font-family:var(--font-mono);font-size:0.82rem;color:#B9F5CE;overflow-y:auto;min-height:300px;}
+:root[data-theme="light"] .ws-term{background:#0B0F0D;}
+.ws-term-line{margin-bottom:4px;}
+.ws-term-form{display:flex;gap:8px;margin-top:10px;}
+.ws-term-form input{flex:1;background:var(--bg-2);border:1px solid var(--line-soft);border-radius:8px;padding:8px 12px;color:var(--text-hi);font-family:var(--font-mono);font-size:0.82rem;}
+.ws-settings .field{max-width:420px;}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="38" height="38" rx="11" fill="#111815" stroke="#22C55E" stroke-width="1.4"/>
+        <path d="M15 13L9 20L15 27" stroke="#39FF88" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 13L31 20L25 27" stroke="#39FF88" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 10L18 30" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      INNOVA
+    </a>
+    <nav class="nav-links">
+      <a href="#home" class="active" data-i18n="nav.home">Home</a>
+      <a href="#courses" data-i18n="nav.courses">Courses</a>
+      <a href="#languages" data-i18n="nav.languages">Programming Languages</a>
+      <a href="#ai-learning" data-i18n="nav.ai">AI Learning</a>
+      <a href="#ai-tools" data-i18n="nav.aitools">AI Tools</a>
+      <a href="#practice" data-i18n="nav.practice">Practice</a>
+      <a href="#workspace" data-i18n="nav.workspace">Workspace</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#community" data-i18n="nav.community">Community</a>
+      <a href="#resources" data-i18n="nav.resources">Resources</a>
+    </nav>
+    <div class="search-mini" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="globalSearch" type="text" placeholder="Search languages, courses…">
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn lang-switch" id="langSwitch" title="Change language" aria-label="Change language">EN</button>
+      <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle light and dark theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 8a6 6 0 0112 0c0 5 2 6 2 6H4s2-1 2-6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 20a2.5 2.5 0 005 0" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="dot-badge"></span>
+        </button>
+        <div class="dropdown-panel" id="notifPanel">
+          <div class="dropdown-item"><strong style="color:var(--text-hi)">Streak saved!</strong><br>7 days in a row — keep going.</div>
+          <div class="dropdown-item"><strong style="color:var(--text-hi)">New course</strong><br>"AI for Developers" just launched.</div>
+          <div class="dropdown-item"><strong style="color:var(--text-hi)">Challenge reset</strong><br>Today's daily challenge is ready.</div>
+        </div>
+      </div>
+      <span id="guestActions" style="display:flex;gap:10px;">
+        <button class="btn btn-ghost btn-sm" id="loginBtn" data-i18n="nav.login">Log in</button>
+        <button class="btn btn-solid btn-sm" id="startBtn" data-i18n="nav.start">Get Started</button>
+      </span>
+      <div class="dropdown" id="userActions" style="display:none;">
+        <button class="avatar-btn" id="avatarBtn"></button>
+        <div class="dropdown-panel profile-menu" id="profilePanel">
+          <div class="dropdown-item" id="openProfile">View profile</div>
+          <div class="dropdown-item" id="scrollCommunity">Community chat</div>
+          <div class="dropdown-item" id="logoutBtn">Log out</div>
+        </div>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-top">
+    <span class="brand" style="font-weight:800;">INNOVA</span>
+    <button class="icon-btn" id="drawerClose" aria-label="Close menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <a href="#home">Home</a>
+  <a href="#courses">Courses</a>
+  <a href="#languages">Programming Languages</a>
+  <a href="#ai-learning">AI Learning</a>
+  <a href="#ai-tools">AI Tools</a>
+  <a href="#practice">Practice</a>
+  <a href="#workspace">Workspace</a>
+  <a href="#projects">Projects</a>
+  <a href="#community">Community</a>
+  <a href="#resources">Resources</a>
+  <div style="display:flex;gap:12px;margin-top:24px;">
+    <button class="btn btn-outline" id="loginBtnM" style="flex:1;" data-i18n="nav.login">Log in</button>
+    <button class="btn btn-solid" id="startBtnM" style="flex:1;" data-i18n="nav.start">Get Started</button>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="h1" data-i18n="hero.title">Learn to code.<br>Build with AI.<br>Create the future.</h1>
+      <p data-i18n="hero.sub">Master programming languages, sharpen real coding skills, and learn how to put Artificial Intelligence to work building smarter software — one project at a time.</p>
+      <div class="hero-actions">
+        <button class="btn btn-solid" id="heroStart" data-i18n="hero.cta1">Start Learning</button>
+        <a href="#courses" class="btn btn-outline" data-i18n="hero.cta2">Explore Courses</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>42</strong><span>Courses</span></div>
+        <div><strong>11</strong><span>Languages</span></div>
+        <div><strong>128k</strong><span>Learners</span></div>
+        <div><strong>4.9/5</strong><span>Avg. rating</span></div>
+      </div>
+    </div>
+    <div class="terminal" role="img" aria-label="Animated terminal showing an AI assistant explaining code">
+      <div class="term-bar">
+        <span class="term-dot" style="background:#F87171"></span>
+        <span class="term-dot" style="background:#FBBF24"></span>
+        <span class="term-dot" style="background:#39FF88"></span>
+        <span class="term-title">assistant.py — innova</span>
+      </div>
+      <div class="term-body">
+        <div class="typeline d1"><span class="c1">1</span>&nbsp;&nbsp;<span class="c2">def</span> recommend_next_step(user):</div>
+        <div class="typeline d2">&nbsp;&nbsp;&nbsp;&nbsp;<span class="c1"># AI checks your progress</span></div>
+        <div class="typeline d3">&nbsp;&nbsp;&nbsp;&nbsp;<span class="c2">if</span> user.streak &gt;= 7:</div>
+        <div class="typeline d4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c3">return</span> <span class="c4">"Try: AI Chatbot project"</span><span class="caret"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LANGUAGES ============ -->
+<section class="section" id="languages">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" data-i18n="languages.title">Programming languages</h2>
+      <p class="eyebrow-free" data-i18n="languages.sub">Pick a language and follow a structured path from first line of code to production-ready projects.</p>
+    </div>
+    <div class="grid grid-4" id="langGrid"></div>
+  </div>
+</section>
+
+<!-- ============ AI LEARNING ============ -->
+<section class="section" id="ai-learning">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" data-i18n="ai.title">Learn to build with AI</h2>
+      <p class="eyebrow-free" data-i18n="ai.sub">AI is now part of the developer toolkit. Learn to use it well — not just to generate code, but to think alongside it.</p>
+    </div>
+    <div class="ai-split">
+      <div>
+        <div class="ai-topic"><span class="ai-num">01</span><div><h4>AI-assisted coding</h4><p>Pair with a model while you write, using suggestions as a starting point rather than a final answer.</p></div></div>
+        <div class="ai-topic"><span class="ai-num">02</span><div><h4>Prompt engineering for developers</h4><p>Write prompts that produce reviewable, correct code instead of confident guesses.</p></div></div>
+        <div class="ai-topic"><span class="ai-num">03</span><div><h4>Debugging with AI</h4><p>Feed a model a stack trace and your intent, and learn to read its reasoning, not just its fix.</p></div></div>
+        <div class="ai-topic"><span class="ai-num">04</span><div><h4>Code generation</h4><p>Generate scaffolding and boilerplate fast, then take over for the logic that matters.</p></div></div>
+        <div class="ai-topic"><span class="ai-num">05</span><div><h4>Code optimization</h4><p>Ask a model to profile, simplify, and explain trade-offs in your implementation.</p></div></div>
+        <div class="ai-topic"><span class="ai-num">06</span><div><h4>AI APIs</h4><p>Call language, vision, and speech models from your own applications.</p></div></div>
+        <div class="ai-topic"><span class="ai-num">07</span><div><h4>Machine learning fundamentals</h4><p>Understand training, inference, and evaluation well enough to reason about any model.</p></div></div>
+        <div class="ai-topic"><span class="ai-num">08</span><div><h4>Building AI-powered applications</h4><p>Ship a real product with an LLM at its core — chat, retrieval, and tool use included.</p></div></div>
+      </div>
+      <div class="ai-visual">
+        <h4 style="margin-bottom:16px;">Try a prompt</h4>
+        <div class="assist-note" style="margin-top:0;">
+          <span>💬</span>
+          <div><strong>You:</strong> Why does this loop never terminate?</div>
+        </div>
+        <div class="assist-note">
+          <span>🤖</span>
+          <div><strong>Assistant:</strong> Your condition compares <span class="mono">i</span> to a value it never reaches because <span class="mono">i</span> increments inside the branch it skips. Move the increment outside the <span class="mono">if</span>.</div>
+        </div>
+        <div style="margin-top:18px;">
+          <span class="chip">GPT-style chat</span><span class="chip">Code review</span><span class="chip">Vector search</span><span class="chip">Fine-tuning</span><span class="chip">Agents</span><span class="chip">RAG</span>
+        </div>
+        <a href="#courses" class="btn btn-outline btn-block" style="margin-top:20px;">See AI courses</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI DEVELOPER TOOLS ============ -->
+<section class="section" id="ai-tools">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" data-i18n="aitools.title">AI Developer Tools</h2>
+      <p class="eyebrow-free" data-i18n="aitools.sub">A full AI toolkit for building real software — from a first idea to shipped code, without leaving the platform.</p>
+    </div>
+
+    <div class="flow-strip" aria-hidden="true">
+      <span class="step">Idea</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="step">Project Plan</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="step">UI</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="step">Code</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="step">Database</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="step">API</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="step">Debugging</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="step">Testing</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="step">Documentation</span>
+    </div>
+
+    <div class="note-band">
+      <span>⚙️</span>
+      <div data-i18n="aitools.note">Demo mode: every tool below runs locally in your browser and generates a realistic starter output instantly — no account or API key needed. Wire in a real model later to make them fully live.</div>
+    </div>
+
+    <div class="grid-tools" id="toolsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ TOOL MODAL ============ -->
+<div class="overlay-lg" id="toolOverlay">
+  <div class="modal-lg">
+    <div class="modal-lg-head">
+      <strong id="toolModalTitle">AI Tool</strong>
+      <button class="icon-btn" id="toolModalClose" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-lg-body" id="toolModalBody"></div>
+  </div>
+</div>
+
+<!-- ============ PRACTICE: DASHBOARD + PLAYGROUND ============ -->
+<section class="section" id="practice">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" data-i18n="practice.title">Practice</h2>
+      <p class="eyebrow-free" data-i18n="practice.sub">Track your progress and write real code, right in the browser.</p>
+    </div>
+    <div class="tabbar" id="practiceTabs">
+      <button class="active" data-tab="dashboard">My Dashboard</button>
+      <button data-tab="playground">Code Playground</button>
+    </div>
+
+    <div class="tabpanel active" id="panel-dashboard">
+      <div class="stat-row">
+        <div class="stat-card"><div class="num">63%</div><div class="lbl">Overall progress</div><div class="progress-track" style="margin-top:12px;"><div class="progress-fill" style="width:63%"></div></div></div>
+        <div class="stat-card"><div class="num">128</div><div class="lbl">Lessons completed</div></div>
+        <div class="stat-card"><div class="num">34</div><div class="lbl">Coding challenges solved</div></div>
+        <div class="stat-card"><div class="num" id="streakNum">7</div><div class="lbl">Day learning streak 🔥</div>
+          <div class="streak-cal" aria-hidden="true">
+            <div class="streak-day on"></div><div class="streak-day on"></div><div class="streak-day on"></div>
+            <div class="streak-day on"></div><div class="streak-day on"></div><div class="streak-day on"></div><div class="streak-day on"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <div class="goal-row"><span>Weekly goal — 5 lessons</span><span class="mono" style="color:var(--green-bright);">3 / 5</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:60%"></div></div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="challengeFriendBtn">Challenge a friend</button>
+      </div>
+      <div class="dash-grid">
+        <div class="card">
+          <h4 class="h3" style="margin-bottom:16px;">Current courses</h4>
+          <div class="course-row"><div class="cr-icon">PY</div><div class="cr-body"><div class="cr-title">Python for Beginners</div><div class="progress-track"><div class="progress-fill" style="width:80%"></div></div></div><span class="progress-label" style="min-width:32px;">80%</span></div>
+          <div class="course-row"><div class="cr-icon">JS</div><div class="cr-body"><div class="cr-title">JavaScript from Zero to Advanced</div><div class="progress-track"><div class="progress-fill" style="width:45%"></div></div></div><span class="progress-label" style="min-width:32px;">45%</span></div>
+          <div class="course-row"><div class="cr-icon">DS</div><div class="cr-body"><div class="cr-title">Data Structures &amp; Algorithms</div><div class="progress-track"><div class="progress-fill" style="width:22%"></div></div></div><span class="progress-label" style="min-width:32px;">22%</span></div>
+          <h4 class="h3" style="margin:22px 0 12px;">Achievements</h4>
+          <div class="badge-grid">
+            <span class="chip">🏁 First commit</span><span class="chip">🔥 7-day streak</span><span class="chip">🧩 10 challenges</span><span class="chip">🤖 AI explorer</span><span class="chip">🚀 First AI project</span><span class="chip">👥 Joined a study group</span>
+          </div>
+          <h4 class="h3" style="margin:22px 0 12px;">Recommended for you</h4>
+          <p style="color:var(--text-lo);font-size:0.9rem;">Based on your progress in Python, try <strong style="color:var(--text-hi);">Artificial Intelligence Fundamentals</strong> next.</p>
+        </div>
+        <div class="card">
+          <h4 class="h3" style="margin-bottom:16px;">Leaderboard — this week</h4>
+          <div class="leader-row"><span class="leader-rank">1</span><span class="avatar">AK</span><span style="flex:1;">Amina K.</span><span class="mono">2,410 xp</span></div>
+          <div class="leader-row"><span class="leader-rank">2</span><span class="avatar">RT</span><span style="flex:1;">Rayan T.</span><span class="mono">2,180 xp</span></div>
+          <div class="leader-row me"><span class="leader-rank">3</span><span class="avatar">YOU</span><span style="flex:1;">You</span><span class="mono">1,950 xp</span></div>
+          <div class="leader-row"><span class="leader-rank">4</span><span class="avatar">SL</span><span style="flex:1;">Sofia L.</span><span class="mono">1,860 xp</span></div>
+          <div class="leader-row"><span class="leader-rank">5</span><span class="avatar">MD</span><span style="flex:1;">Marc D.</span><span class="mono">1,705 xp</span></div>
+          <a href="#resources" class="btn btn-outline btn-block" style="margin-top:18px;">View full leaderboard</a>
+        </div>
+      </div>
+
+      <div class="grid grid-4" style="margin-top:22px;">
+        <div class="card">
+          <h4 class="h3" style="margin-bottom:12px;font-size:1rem;">My Projects</h4>
+          <div id="dashProjects" style="font-size:0.85rem;color:var(--text-lo);"></div>
+          <a href="#workspace" class="btn btn-outline btn-sm btn-block" style="margin-top:12px;">Open Workspace</a>
+        </div>
+        <div class="card">
+          <h4 class="h3" style="margin-bottom:12px;font-size:1rem;">Recent Files</h4>
+          <div id="dashRecentFiles" style="font-size:0.85rem;color:var(--text-lo);"></div>
+        </div>
+        <div class="card">
+          <h4 class="h3" style="margin-bottom:12px;font-size:1rem;">AI Tools</h4>
+          <div id="dashTools" style="font-size:0.85rem;color:var(--text-lo);"></div>
+          <a href="#ai-tools" class="btn btn-outline btn-sm btn-block" style="margin-top:12px;">See all tools</a>
+        </div>
+        <div class="card">
+          <h4 class="h3" style="margin-bottom:12px;font-size:1rem;">Recent AI Conversations</h4>
+          <div id="dashAiLog" style="font-size:0.85rem;color:var(--text-lo);"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="panel-playground">
+      <div class="pg-shell">
+        <div class="pg-col">
+          <div class="pg-head">
+            <select id="pgLang">
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript</option>
+              <option value="cpp">C++</option>
+              <option value="java">Java</option>
+            </select>
+            <div class="pg-actions">
+              <button class="btn btn-ghost btn-sm" id="pgReset">Reset</button>
+              <button class="btn btn-solid btn-sm" id="pgRun">Run Code</button>
+            </div>
+          </div>
+          <textarea class="code-area" id="pgEditor" spellcheck="false"></textarea>
+          <div style="display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--line-soft);background:var(--bg-2);align-items:center;flex-wrap:wrap;">
+            <input type="number" id="explainLineNum" min="1" placeholder="Line #" style="width:70px;background:var(--bg-1);border:1px solid var(--line-soft);border-radius:8px;padding:6px 8px;color:var(--text-hi);font-family:var(--font-mono);font-size:0.8rem;">
+            <button class="btn btn-ghost btn-sm" id="explainLineBtn">Explain this line</button>
+            <button class="btn btn-ghost btn-sm" id="genExerciseBtn">Generate practice exercise</button>
+          </div>
+        </div>
+        <div class="pg-col">
+          <div class="pg-head">
+            <span class="mono" style="font-size:0.8rem;color:var(--text-faint);">Output</span>
+            <button class="btn btn-ghost btn-sm" id="pgAssist">Ask AI Assistant</button>
+          </div>
+          <div class="console" id="pgConsole">// Output will appear here after you run your code.</div>
+        </div>
+      </div>
+      <div class="assist-note" id="pgAssistNote" style="display:none;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKSPACE ============ -->
+<section class="section" id="workspace">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" data-i18n="workspace.title">Workspace</h2>
+      <p class="eyebrow-free" data-i18n="workspace.sub">A small IDE for your own projects — files, an editor, a live preview, a terminal, and an AI assistant that knows what you're working on.</p>
+    </div>
+
+    <div class="ws-topbar">
+      <select id="wsProjectSelect"></select>
+      <button class="btn btn-outline btn-sm" id="wsNewProject">+ New Project</button>
+      <button class="btn btn-ghost btn-sm" id="wsSaveProject">Save</button>
+      <span id="wsSaveStatus" style="font-size:0.78rem;color:var(--text-faint);"></span>
+    </div>
+
+    <div class="ws-shell">
+      <div class="ws-files">
+        <h5>Files</h5>
+        <div id="wsFileTree"></div>
+        <button class="btn btn-ghost btn-sm btn-block" style="margin-top:12px;" id="wsNewFile">+ New File</button>
+      </div>
+      <div class="ws-main">
+        <div class="ws-tabbar" id="wsTabbar">
+          <button class="active" data-wtab="editor">Code Editor</button>
+          <button data-wtab="preview">Live Preview</button>
+          <button data-wtab="terminal">Terminal</button>
+          <button data-wtab="assistant">AI Assistant</button>
+          <button data-wtab="settings">Settings</button>
+        </div>
+        <div class="ws-panel active" id="wpanel-editor">
+          <div class="ws-editor-head"><span id="wsCurrentFile">—</span><button class="btn btn-ghost btn-sm" id="wsExplainFile">Explain this file</button></div>
+          <textarea class="ws-editor" id="wsEditorArea" spellcheck="false"></textarea>
+        </div>
+        <div class="ws-panel" id="wpanel-preview">
+          <iframe class="ws-preview-frame" id="wsPreviewFrame" title="Live preview"></iframe>
+        </div>
+        <div class="ws-panel" id="wpanel-terminal">
+          <div class="ws-term" id="wsTermLog"></div>
+          <form class="ws-term-form" id="wsTermForm">
+            <span class="mono" style="color:var(--green-bright);align-self:center;">$</span>
+            <input id="wsTermInput" type="text" placeholder="npm install, python main.py, git init, ls, clear…" autocomplete="off">
+          </form>
+        </div>
+        <div class="ws-panel" id="wpanel-assistant">
+          <div class="assist-body" id="wsAssistBody" style="flex:1;padding:4px 0 12px;"></div>
+          <div class="assist-quick" id="wsAssistQuick" style="border-top:none;padding:0;">
+            <button data-wq="explain">Explain current file</button>
+            <button data-wq="bug">Find a bug</button>
+            <button data-wq="improve">Suggest improvement</button>
+            <button data-wq="test">Write a test</button>
+          </div>
+        </div>
+        <div class="ws-panel ws-settings" id="wpanel-settings">
+          <div class="field"><label>Project name</label><input id="wsSettingsName" type="text"></div>
+          <div class="field"><label>Description</label><textarea class="ta-full" id="wsSettingsDesc" style="min-height:70px;"></textarea></div>
+          <div class="field"><label>Visibility</label>
+            <select id="wsSettingsVisibility"><option value="private">Private</option><option value="public">Public</option></select>
+          </div>
+          <button class="btn btn-solid btn-sm" id="wsSettingsSave">Save settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COURSES ============ -->
+<section class="section" id="courses">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" data-i18n="courses.title">Courses</h2>
+      <p class="eyebrow-free" data-i18n="courses.sub">Structured paths from your first "hello world" to shipping AI-powered applications.</p>
+    </div>
+    <div class="tabbar" id="courseTabs">
+      <button class="active" data-level="beginner">Beginner</button>
+      <button data-level="intermediate">Intermediate</button>
+      <button data-level="advanced">Advanced</button>
+    </div>
+    <div class="grid grid-3" id="courseGrid"></div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" data-i18n="projects.title">Projects</h2>
+      <p class="eyebrow-free" data-i18n="projects.sub">Apply what you've learned to something real — and put it in your portfolio.</p>
+    </div>
+    <div class="grid grid-3" id="projectGrid"></div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section class="section" id="community">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" data-i18n="community.title">Community</h2>
+      <p class="eyebrow-free" data-i18n="community.sub">Chat with other learners, join a study group, or get your code reviewed. Sign in to take part.</p>
+    </div>
+
+    <div id="communityLocked" class="locked-box">
+      <div class="lock-ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+      </div>
+      <h4 class="h3" data-i18n="community.lockedTitle">Sign in to join the community</h4>
+      <p style="color:var(--text-lo);font-size:0.9rem;max-width:40ch;margin:10px auto 22px;" data-i18n="community.lockedBody">Chat, study groups, and peer code review are open to signed-in learners with a Google, GitHub, or email account.</p>
+      <button class="btn btn-solid" id="communityLoginBtn" data-i18n="nav.login">Log in</button>
+    </div>
+
+    <div id="communityUnlocked" style="display:none;">
+      <div class="tabbar" id="communityTabs">
+        <button class="active" data-tab="chat" data-i18n="community.tabChat">Chat</button>
+        <button data-tab="groups" data-i18n="community.tabGroups">Study Groups</button>
+        <button data-tab="review" data-i18n="community.tabReview">Peer Code Review</button>
+      </div>
+
+      <div class="tabpanel active" id="cpanel-chat">
+        <div class="chat-shell">
+          <div class="chat-log" id="chatLog"></div>
+          <form class="chat-input-row" id="chatForm">
+            <input id="chatInput" type="text" placeholder="Say something to the community…" data-i18n-ph="community.placeholder">
+            <button class="btn btn-solid btn-sm" type="submit" data-i18n="community.send">Send</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="cpanel-groups">
+        <div class="card">
+          <div class="group-row"><div class="gr-icon">PY</div><div class="gr-body"><div class="gname">Python Beginners Circle</div><div class="gmeta">214 members · meets async, daily</div></div><button class="btn btn-outline btn-sm join-btn">Join</button></div>
+          <div class="group-row"><div class="gr-icon">JS</div><div class="gr-body"><div class="gname">JavaScript Project Builders</div><div class="gmeta">156 members · weekly challenge</div></div><button class="btn btn-outline btn-sm join-btn">Join</button></div>
+          <div class="group-row"><div class="gr-icon">AI</div><div class="gr-body"><div class="gname">AI for Developers Study Group</div><div class="gmeta">98 members · pairs on projects</div></div><button class="btn btn-outline btn-sm join-btn">Join</button></div>
+          <div class="group-row"><div class="gr-icon">DS</div><div class="gr-body"><div class="gname">DSA Interview Prep</div><div class="gmeta">180 members · mock interviews</div></div><button class="btn btn-outline btn-sm join-btn">Join</button></div>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="cpanel-review">
+        <div class="card">
+          <div class="review-row"><div class="gr-icon">RT</div><div class="gr-body"><div class="gname">Rayan T. — "To-Do app, feedback on state handling"</div><div class="gmeta">JavaScript · posted 2h ago</div></div><button class="btn btn-outline btn-sm review-btn">Review</button></div>
+          <div class="review-row"><div class="gr-icon">SL</div><div class="gr-body"><div class="gname">Sofia L. — "First recursion attempt, is this correct?"</div><div class="gmeta">Python · posted 5h ago</div></div><button class="btn btn-outline btn-sm review-btn">Review</button></div>
+          <div class="review-row"><div class="gr-icon">MD</div><div class="gr-body"><div class="gname">Marc D. — "AI chatbot won't handle empty input"</div><div class="gmeta">Python · posted 1d ago</div></div><button class="btn btn-outline btn-sm review-btn">Review</button></div>
+          <button class="btn btn-solid btn-block" style="margin-top:6px;" id="shareCodeBtn">Share your code for review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section class="section" id="resources">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" data-i18n="resources.title">Resources</h2>
+      <p class="eyebrow-free" data-i18n="resources.sub">Everything that keeps you moving between lessons.</p>
+    </div>
+    <div class="tabbar" id="resourceTabs">
+      <button class="active" data-rtab="guides" data-i18n="resources.tabGuides">Guides</button>
+      <button data-rtab="blog" data-i18n="resources.tabBlog">Blog</button>
+      <button data-rtab="interview" data-i18n="resources.tabInterview">Interview Prep</button>
+      <button data-rtab="career" data-i18n="resources.tabCareer">Career Paths</button>
+    </div>
+
+    <div class="tabpanel active" id="rpanel-guides">
+      <div class="res-grid">
+        <div class="card res-card">
+          <div class="ri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.6 5.9L21 9.6l-4.5 4.3L17.6 21 12 17.8 6.4 21l1.1-7.1L3 9.6l6.4-.7L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <div><h4 class="h3">Certificates</h4><p style="color:var(--text-lo);font-size:0.88rem;margin:6px 0 0;">Earn a certificate for every course path you complete, ready to share on your profile.</p></div>
+        </div>
+        <div class="card res-card">
+          <div class="ri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v12H8l-4 4V4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <div><h4 class="h3">Daily coding challenge</h4><p style="color:var(--text-lo);font-size:0.88rem;margin:6px 0 0;">A short new problem every day — solve it to keep your streak alive.</p></div>
+        </div>
+        <div class="card res-card">
+          <div class="ri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M12 20V4M20 20v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <div><h4 class="h3">Leaderboard</h4><p style="color:var(--text-lo);font-size:0.88rem;margin:6px 0 0;">See how your xp and streak stack up against other learners this week.</p></div>
+        </div>
+        <div class="card res-card">
+          <div class="ri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 12h8M8 8h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <div><h4 class="h3">Bookmarks</h4><p style="color:var(--text-lo);font-size:0.88rem;margin:6px 0 0;">Save any course, language, or project with the bookmark icon to find it later.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="rpanel-blog">
+      <div class="grid grid-3">
+        <div class="card blog-card"><span class="blog-tag">AI · 6 min read</span><h4 class="h3">Prompting for correctness, not confidence</h4><p>Why the best developer prompts ask a model to show its reasoning before it shows code.</p><a href="#" class="btn btn-outline btn-sm">Read article</a></div>
+        <div class="card blog-card"><span class="blog-tag">Careers · 4 min read</span><h4 class="h3">What juniors actually get asked in interviews</h4><p>A look at the questions that show up again and again, and why they're rarely about syntax.</p><a href="#" class="btn btn-outline btn-sm">Read article</a></div>
+        <div class="card blog-card"><span class="blog-tag">Languages · 5 min read</span><h4 class="h3">Rust vs Go: picking your second language</h4><p>Two very different answers to the same problem — which one fits what you want to build?</p><a href="#" class="btn btn-outline btn-sm">Read article</a></div>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="rpanel-interview">
+      <div class="card" id="interviewAccordion">
+        <div class="accordion-item"><button class="accordion-q">What's the difference between == and === in JavaScript?<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="accordion-a"><p>== converts types before comparing; === compares value and type without conversion. Prefer === unless you have a specific reason not to.</p></div></div>
+        <div class="accordion-item"><button class="accordion-q">How does recursion work, and when should you avoid it?<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="accordion-a"><p>A function calls itself on a smaller version of the problem until it hits a base case. Avoid it when depth is unbounded or performance is critical — an iterative approach is usually safer.</p></div></div>
+        <div class="accordion-item"><button class="accordion-q">What's the time complexity of binary search?<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="accordion-a"><p>O(log n), since each step eliminates half of the remaining search space. It requires a sorted input.</p></div></div>
+        <div class="accordion-item"><button class="accordion-q">How would you explain an API to a non-technical interviewer?<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="accordion-a"><p>It's an agreed way for two programs to ask each other for things — like a menu at a restaurant: you don't need to know how the kitchen works to order.</p></div></div>
+        <div class="accordion-item"><button class="accordion-q">What happens when you use an AI tool during a live coding interview?<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="accordion-a"><p>Policies vary by company — always ask first. Where it's allowed, interviewers usually still want to hear you reason through the problem yourself.</p></div></div>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="rpanel-career">
+      <div class="grid grid-4">
+        <div class="card"><h4 class="h3" style="margin-bottom:14px;">Frontend Developer</h4>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>HTML &amp; CSS</span></div>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>JavaScript</span></div>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>Web Development course</span></div>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>Portfolio project</span></div>
+        </div>
+        <div class="card"><h4 class="h3" style="margin-bottom:14px;">Backend Developer</h4>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>Programming Fundamentals</span></div>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>Python or Go</span></div>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>SQL &amp; databases</span></div>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>Chat Application project</span></div>
+        </div>
+        <div class="card"><h4 class="h3" style="margin-bottom:14px;">Data / ML Engineer</h4>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>Python for Beginners</span></div>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>Data Structures &amp; Algorithms</span></div>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>Machine Learning course</span></div>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>Recommendation System project</span></div>
+        </div>
+        <div class="card"><h4 class="h3" style="margin-bottom:14px;">AI Engineer</h4>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>AI Fundamentals</span></div>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>Prompt engineering</span></div>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>AI for Developers course</span></div>
+          <div class="roadmap-step"><span class="rs-dot"></span><span>AI Chatbot project</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section" style="border-top:none;padding-top:0;">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h3 class="h2" style="font-size:1.7rem;">Ready to write your first program today?</h3>
+        <p style="color:var(--text-lo);margin-top:8px;max-width:48ch;">Join for free and get a personalized path in under two minutes.</p>
+      </div>
+      <button class="btn btn-solid" id="ctaStart">Create free account</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="brand" style="font-weight:800;margin-bottom:14px;display:inline-flex;">INNOVA</span>
+        <p style="max-width:34ch;font-size:0.86rem;">A place to learn programming languages and build real things with AI.</p>
+      </div>
+      <div><h5>Learn</h5><a href="#languages">Languages</a><a href="#courses">Courses</a><a href="#ai-learning">AI Learning</a></div>
+      <div><h5>Build</h5><a href="#practice">Playground</a><a href="#projects">Projects</a><a href="#resources">Daily challenge</a></div>
+      <div><h5>Account</h5><a href="#" id="footLogin">Log in</a><a href="#" id="footStart">Get started</a><a href="#resources">Certificates</a></div>
+      <div><h5>Company</h5><a href="#">About</a><a href="#">Careers</a><a href="#">Contact</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 INNOVA. All rights reserved.</span>
+      <span>Built for people who like reading the docs.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING AI ASSISTANT ============ -->
+<button class="fab" id="fabBtn" aria-label="Open AI assistant">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" stroke="#062411" stroke-width="1.8" stroke-linecap="round"/><rect x="6" y="7" width="12" height="10" rx="3" stroke="#062411" stroke-width="1.8"/><circle cx="9.5" cy="12" r="1" fill="#062411"/><circle cx="14.5" cy="12" r="1" fill="#062411"/></svg>
+</button>
+<div class="assist-panel" id="assistPanel">
+  <div class="assist-head">
+    <strong style="font-size:0.9rem;">AI Coding Assistant</strong>
+    <button class="icon-btn" id="assistClose" aria-label="Close assistant" style="width:30px;height:30px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="assist-body" id="assistBody">
+    <div class="msg bot">Hi! I can explain concepts, debug your code, translate between languages, or suggest a practice exercise. What are you working on?</div>
+  </div>
+  <div class="assist-quick">
+    <button data-q="explain">Explain a concept</button>
+    <button data-q="debug">Debug my code</button>
+    <button data-q="translate">Translate code</button>
+    <button data-q="exercise">Give me an exercise</button>
+  </div>
+</div>
+
+<!-- ============ LOGIN MODAL ============ -->
+<div class="overlay" id="loginOverlay">
+  <div class="modal">
+    <button class="icon-btn modal-close" id="loginClose" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <h3 class="h3" style="margin-bottom:18px;">Log in to INNOVA</h3>
+    <button class="oauth-btn" id="googleLogin">
+      <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.5 12.2c0-.8-.07-1.5-.2-2.2H12v4.2h5.9c-.25 1.3-1 2.4-2.2 3.2v2.6h3.5c2.1-1.9 3.3-4.7 3.3-7.8z" fill="#4285F4"/><path d="M12 23c2.9 0 5.4-1 7.2-2.6l-3.5-2.6c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.7C4 20.6 7.7 23 12 23z" fill="#34A853"/><path d="M5.8 14.4c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2V7.3H2.2C1.4 8.8 1 10.4 1 12s.4 3.2 1.2 4.7z" fill="#FBBC05"/><path d="M12 5.4c1.6 0 3 .5 4.1 1.6l3.1-3.1C17.4 2.1 14.9 1 12 1 7.7 1 4 3.4 2.2 7.3l3.6 2.7c.9-2.6 3.3-4.6 6.2-4.6z" fill="#EA4335"/></svg>
+      <span data-i18n="login.google">Continue with Google</span>
+    </button>
+    <button class="oauth-btn" id="githubLogin">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a11 11 0 00-3.5 21.4c.55.1.75-.24.75-.53v-1.9c-3.06.67-3.7-1.3-3.7-1.3-.5-1.28-1.23-1.62-1.23-1.62-1-.7.08-.68.08-.68 1.1.08 1.68 1.14 1.68 1.14 1 1.66 2.6 1.18 3.24.9.1-.71.38-1.18.7-1.45-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.18 1.14-2.94-.12-.28-.5-1.4.1-2.93 0 0 .92-.3 3.03 1.12a10.5 10.5 0 015.5 0c2.1-1.42 3.02-1.12 3.02-1.12.6 1.53.22 2.65.1 2.93.72.76 1.14 1.74 1.14 2.94 0 4.23-2.57 5.15-5.02 5.42.4.35.75 1.02.75 2.06v3.05c0 .3.2.64.76.53A11 11 0 0012 1z"/></svg>
+      <span data-i18n="login.github">Continue with GitHub</span>
+    </button>
+    <div class="oauth-divider"><span data-i18n="login.or">or with email</span></div>
+    <div class="field"><label for="loginEmail" data-i18n="login.email">Email</label><input id="loginEmail" type="email" placeholder="you@example.com"></div>
+    <div class="field"><label for="loginPass" data-i18n="login.password">Password</label><input id="loginPass" type="password" placeholder="••••••••"></div>
+    <button class="btn btn-solid btn-block" id="loginSubmit" data-i18n="nav.login">Log in</button>
+    <p style="font-size:0.8rem;color:var(--text-faint);text-align:center;margin-top:14px;">This is a demo — no real account or password is stored or verified.</p>
+  </div>
+</div>
+
+<!-- ============ PROFILE MODAL ============ -->
+<div class="overlay" id="profileOverlay">
+  <div class="modal" style="max-width:440px;">
+    <button class="icon-btn modal-close" id="profileClose" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+      <div class="avatar-btn" id="profileAvatar" style="width:52px;height:52px;font-size:1.1rem;"></div>
+      <div><h3 class="h3" id="profileName">—</h3><p style="color:var(--text-faint);font-size:0.82rem;margin:2px 0 0;" id="profileMethod">—</p></div>
+    </div>
+    <div class="stat-row" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;">
+      <div class="stat-card"><div class="num" style="font-size:1.2rem;">1,950</div><div class="lbl">XP</div></div>
+      <div class="stat-card"><div class="num" style="font-size:1.2rem;">7</div><div class="lbl">Day streak</div></div>
+      <div class="stat-card"><div class="num" style="font-size:1.2rem;" id="profileBookmarkCount">0</div><div class="lbl">Bookmarks</div></div>
+    </div>
+    <h4 class="h3" style="font-size:1rem;margin-bottom:10px;">Bookmarked</h4>
+    <div id="profileBookmarkList" style="font-size:0.85rem;color:var(--text-lo);max-height:160px;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- data ---------- */
+  var languages = [
+    {code:"PY",name:"Python",diff:"beginner",progress:80,desc:"Readable, versatile, and the fastest way into AI and data."},
+    {code:"JS",name:"JavaScript",diff:"beginner",progress:45,desc:"The language of the web — front end, back end, everywhere."},
+    {code:"C",name:"C",diff:"intermediate",progress:10,desc:"Understand memory and performance from the ground up."},
+    {code:"C++",name:"C++",diff:"advanced",progress:0,desc:"High-performance systems, games, and low-level control."},
+    {code:"JV",name:"Java",diff:"intermediate",progress:25,desc:"Object-oriented, portable, and everywhere in enterprise software."},
+    {code:"C#",name:"C#",diff:"intermediate",progress:0,desc:"Build apps, games, and services on the .NET platform."},
+    {code:"H5",name:"HTML & CSS",diff:"beginner",progress:60,desc:"The structure and style behind every website you've used."},
+    {code:"SQL",name:"SQL",diff:"beginner",progress:35,desc:"Query, shape, and reason about data stored in any database."},
+    {code:"PHP",name:"PHP",diff:"intermediate",progress:0,desc:"Power a huge share of the web's back ends, simply."},
+    {code:"GO",name:"Go",diff:"intermediate",progress:0,desc:"Simple syntax, built for fast, concurrent services."},
+    {code:"RS",name:"Rust",diff:"advanced",progress:0,desc:"Memory-safe systems programming without a garbage collector."}
+  ];
+
+  var langIcons = {
+    "Python":'<svg width="26" height="26" viewBox="0 0 32 32"><path d="M15.9 3c-1.7 0-3.1.15-4.2.4-3.7.8-4.4 2.5-4.4 5.6v2.9h8.8v1.1H4.3C1.2 13 -1 15 -1 18.8v.1C-1 22.7 1 25 4.3 25h2.5v-3.4c0-3.5 3-6.6 6.6-6.6h7.4c2.9 0 5.2-2.4 5.2-5.3V9c0-2.8-2.4-5.4-5.2-5.8C19.2 3.1 17.5 3 15.9 3zm-4.8 2.7c.9 0 1.6.7 1.6 1.6 0 .9-.7 1.6-1.6 1.6-.9 0-1.6-.7-1.6-1.6 0-.9.7-1.6 1.6-1.6z" fill="#3B82F6"/><path d="M16.1 29c1.7 0 3.1-.15 4.2-.4 3.7-.8 4.4-2.5 4.4-5.6v-2.9h-8.8v-1.1h11.8c3.1 0 5.3-2 5.3-5.8v-.1c0-3.6-2-5.9-5.3-5.9h-2.5v3.4c0 3.5-3 6.6-6.6 6.6h-7.4c-2.9 0-5.2 2.4-5.2 5.3V23c0 2.8 2.4 5.4 5.2 5.8 1.1.15 2.8.2 4.4.2zm4.8-2.7c-.9 0-1.6-.7-1.6-1.6 0-.9.7-1.6 1.6-1.6.9 0 1.6.7 1.6 1.6 0 .9-.7 1.6-1.6 1.6z" fill="#FACC15"/></svg>',
+    "JavaScript":'<svg width="26" height="26" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#F7DF1E"/><path d="M8.5 22.3l2-1.2c.4.7.8 1.3 1.7 1.3.9 0 1.4-.35 1.4-1.7v-8.4h2.5v8.45c0 2.6-1.5 3.8-3.7 3.8-2 0-3.2-1-3.9-2.25zm9.9-.3l2-1.15c.5.85 1.2 1.5 2.4 1.5 1 0 1.65-.5 1.65-1.2 0-.85-.67-1.15-1.8-1.65l-.62-.27c-1.8-.77-3-1.72-3-3.75 0-1.87 1.43-3.3 3.65-3.3 1.6 0 2.73.55 3.56 2l-1.95 1.25c-.43-.77-.9-1.08-1.6-1.08-.73 0-1.2.46-1.2 1.08 0 .75.47 1.06 1.5 1.5l.62.27c2.1.9 3.3 1.83 3.3 3.9 0 2.25-1.77 3.48-4.14 3.48-2.32 0-3.82-1.1-4.55-2.55z" fill="#111"/></svg>',
+    "C":'<svg width="26" height="26" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="none" stroke="#5C6BC0" stroke-width="2.4"/><path d="M20.5 12.3c-1-1.2-2.3-1.9-3.9-1.9-3 0-5.2 2.5-5.2 5.6s2.2 5.6 5.2 5.6c1.6 0 2.9-.7 3.9-1.9" stroke="#5C6BC0" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
+    "C++":'<svg width="26" height="26" viewBox="0 0 32 32"><circle cx="14" cy="16" r="10.5" fill="none" stroke="#5C6BC0" stroke-width="2.2"/><path d="M17.6 11.6c-1-1-2.1-1.5-3.4-1.5-2.7 0-4.7 2.4-4.7 5.9s2 5.9 4.7 5.9c1.3 0 2.5-.5 3.4-1.5" stroke="#5C6BC0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M23 13v6M20 16h6" stroke="#5C6BC0" stroke-width="2" stroke-linecap="round"/><path d="M28.5 13v6" stroke="#5C6BC0" stroke-width="2" stroke-linecap="round" opacity="0"/></svg>',
+    "Java":'<svg width="26" height="26" viewBox="0 0 32 32"><path d="M12 22c6 2.4 11 .5 11-1.7 0 0-1 1.6-6 1.1-5-.5-6.8-2.6-6.8-2.6s.4 2.3 1.8 3.2z" fill="#E76F00"/><path d="M13.5 18.6c-1.2 1 .9 2 .9 2s3.6.9 7.6-.4c0 0-.5-1.5-4.1-1.6-2.5-.1-4.4-.1-4.4 0z" fill="#5382A1"/><path d="M16.4 5.4s-3.4 3.4.3 6.8c3 2.7-.8 4.2-.8 4.2s3.9-.9 4.1-4c.2-2.9-3.6-4.9-3.6-7z" fill="#E76F00"/></svg>',
+    "C#":'<svg width="26" height="26" viewBox="0 0 32 32"><circle cx="14" cy="16" r="10.5" fill="none" stroke="#9333EA" stroke-width="2.2"/><path d="M17.6 11.6c-1-1-2.1-1.5-3.4-1.5-2.7 0-4.7 2.4-4.7 5.9s2 5.9 4.7 5.9c1.3 0 2.5-.5 3.4-1.5" stroke="#9333EA" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M22 12l-1.4 9M26 12l-1.4 9M19.5 15.5h6.8M19 18.5h6.8" stroke="#9333EA" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    "HTML & CSS":'<svg width="26" height="26" viewBox="0 0 32 32"><path d="M13 10l-4 12M19 10l4 12" stroke="#F97316" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 22l-4-3 1-3M19 22l4-3-1-3" stroke="#F97316" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0"/><path d="M6 10l1.4 12L16 24l8.6-2L26 10" stroke="#F97316" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "SQL":'<svg width="26" height="26" viewBox="0 0 32 32"><ellipse cx="16" cy="9" rx="9" ry="3.2" fill="none" stroke="#14B8A6" stroke-width="2"/><path d="M7 9v14c0 1.8 4 3.2 9 3.2s9-1.4 9-3.2V9" stroke="#14B8A6" stroke-width="2" fill="none"/><path d="M7 16c0 1.8 4 3.2 9 3.2s9-1.4 9-3.2" stroke="#14B8A6" stroke-width="2" fill="none"/></svg>',
+    "PHP":'<svg width="26" height="26" viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="14" ry="8" fill="none" stroke="#8E44AD" stroke-width="2"/><text x="16" y="19.5" font-family="JetBrains Mono, monospace" font-size="8" fill="#8E44AD" text-anchor="middle" font-weight="700">php</text></svg>',
+    "Go":'<svg width="26" height="26" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="#00ACD7" stroke-width="2"/><text x="16" y="20" font-family="JetBrains Mono, monospace" font-size="10" fill="#00ACD7" text-anchor="middle" font-weight="700">Go</text></svg>',
+    "Rust":'<svg width="26" height="26" viewBox="0 0 32 32"><path d="M16 5l2.2 3.6 4-1.3.2 4.2 4 1.2-2.6 3.3 2.6 3.3-4 1.2-.2 4.2-4-1.3L16 27l-2.2-3.6-4 1.3-.2-4.2-4-1.2 2.6-3.3-2.6-3.3 4-1.2.2-4.2 4 1.3z" fill="none" stroke="#DE7B34" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.4" fill="none" stroke="#DE7B34" stroke-width="1.6"/></svg>'
+  };
+
+  var courses = {
+    beginner:[
+      {code:"01",title:"Programming Fundamentals",desc:"Variables, logic, and loops — the ideas behind every language.",weeks:"4 weeks",lessons:"32 lessons"},
+      {code:"PY",title:"Python for Beginners",desc:"Write your first real programs and automate small tasks.",weeks:"6 weeks",lessons:"48 lessons"},
+      {code:"WD",title:"Web Development",desc:"HTML, CSS, and JavaScript combined to build real pages.",weeks:"8 weeks",lessons:"60 lessons"}
+    ],
+    intermediate:[
+      {code:"JS",title:"JavaScript: Zero to Advanced",desc:"Go from syntax to async patterns and real applications.",weeks:"10 weeks",lessons:"72 lessons"},
+      {code:"DS",title:"Data Structures & Algorithms",desc:"Arrays, trees, and graphs — and how to reason about complexity.",weeks:"8 weeks",lessons:"56 lessons"},
+      {code:"AI",title:"Artificial Intelligence Fundamentals",desc:"How models learn, and the vocabulary behind modern AI.",weeks:"6 weeks",lessons:"40 lessons"}
+    ],
+    advanced:[
+      {code:"ML",title:"Machine Learning",desc:"Build, train, and evaluate models on real datasets.",weeks:"10 weeks",lessons:"64 lessons"},
+      {code:"AD",title:"AI for Developers",desc:"Ship applications powered by language and vision models.",weeks:"8 weeks",lessons:"52 lessons"},
+      {code:"SY",title:"Systems Programming",desc:"Memory, concurrency, and performance in C++ and Rust.",weeks:"10 weeks",lessons:"58 lessons"}
+    ]
+  };
+
+  var projects = [
+    {name:"Personal Portfolio",diff:"beginner",tech:["HTML","CSS"],time:"3 hrs"},
+    {name:"To-Do Application",diff:"beginner",tech:["JavaScript"],time:"4 hrs"},
+    {name:"Calculator",diff:"beginner",tech:["JavaScript"],time:"2 hrs"},
+    {name:"Weather Application",diff:"intermediate",tech:["JavaScript","API"],time:"6 hrs"},
+    {name:"Chat Application",diff:"intermediate",tech:["Node.js","WebSockets"],time:"10 hrs"},
+    {name:"AI Chatbot",diff:"intermediate",tech:["Python","AI API"],time:"8 hrs"},
+    {name:"AI Image Generator",diff:"advanced",tech:["Python","AI API"],time:"9 hrs"},
+    {name:"Smart Recommendation System",diff:"advanced",tech:["Python","ML"],time:"14 hrs"}
+  ];
+
+  var starterCode = {
+    python:"def greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"world\"))",
+    javascript:"function greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(greet(\"world\"));",
+    cpp:"#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Hello, world!\" << endl;\n    return 0;\n}",
+    java:"public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, world!\");\n    }\n}"
+  };
+
+  /* ---------- render helpers ---------- */
+  function el(html){ var t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstChild; }
+
+  function renderLanguages(filter){
+    var grid=document.getElementById('langGrid');
+    grid.innerHTML='';
+    languages.filter(function(l){ return !filter || l.name.toLowerCase().indexOf(filter)>-1; }).forEach(function(l){
+      var card = el(
+        '<div class="card lang-card">'+
+          '<div class="lang-top"><div class="lang-icon">'+(langIcons[l.name]||l.code)+'</div>'+
+          '<div style="display:flex;align-items:center;gap:6px;">'+
+          '<button class="bookmark-btn" data-bookmark="lang-'+l.name+'" aria-label="Bookmark '+l.name+'">'+bookmarkIcon()+'</button>'+
+          '<span class="diff '+l.diff+'">'+cap(l.diff)+'</span></div></div>'+
+          '<h4>'+l.name+'</h4><p>'+l.desc+'</p>'+
+          '<div class="progress-track"><div class="progress-fill" style="width:'+l.progress+'%"></div></div>'+
+          '<div class="progress-label"><span>Your progress</span><span>'+l.progress+'%</span></div>'+
+          '<button class="btn btn-outline btn-block btn-sm start-course">Start Course</button>'+
+        '</div>'
+      );
+      grid.appendChild(card);
+    });
+    wireBookmarks();
+  }
+
+  function renderCourses(level){
+    var grid=document.getElementById('courseGrid');
+    grid.innerHTML='';
+    courses[level].forEach(function(c){
+      var card = el(
+        '<div class="card course-card">'+
+          '<div class="lang-top"><div class="lang-icon">'+c.code+'</div>'+
+          '<button class="bookmark-btn" data-bookmark="course-'+c.title+'" aria-label="Bookmark '+c.title+'">'+bookmarkIcon()+'</button></div>'+
+          '<h4 class="h3">'+c.title+'</h4>'+
+          '<p>'+c.desc+'</p>'+
+          '<div class="meta"><span>⏱ '+c.weeks+'</span><span>📘 '+c.lessons+'</span></div>'+
+          '<button class="btn btn-solid btn-block btn-sm">Start Course</button>'+
+        '</div>'
+      );
+      grid.appendChild(card);
+    });
+    wireBookmarks();
+  }
+
+  function renderProjects(filter){
+    var grid=document.getElementById('projectGrid');
+    grid.innerHTML='';
+    projects.filter(function(p){ return !filter || p.name.toLowerCase().indexOf(filter)>-1; }).forEach(function(p){
+      var card = el(
+        '<div class="card project-card">'+
+          '<div class="lang-top"><span class="diff '+p.diff+'">'+cap(p.diff)+'</span>'+
+          '<button class="bookmark-btn" data-bookmark="proj-'+p.name+'" aria-label="Bookmark '+p.name+'">'+bookmarkIcon()+'</button></div>'+
+          '<h4 class="h3">'+p.name+'</h4>'+
+          '<div class="tech">'+p.tech.map(function(t){return '<span>'+t+'</span>';}).join('')+'</div>'+
+          '<div class="meta" style="margin:-4px 0 16px;"><span>⏱ '+p.time+' estimate</span></div>'+
+          '<button class="btn btn-outline btn-block btn-sm">Start Project</button>'+
+        '</div>'
+      );
+      grid.appendChild(card);
+    });
+    wireBookmarks();
+  }
+
+  function bookmarkIcon(){
+    return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 4h12v16l-6-4-6 4V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  }
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+  /* ---------- bookmarks (per-viewer, localStorage) ---------- */
+  var bookmarks = {};
+  try{
+    var raw = localStorage.getItem('innova_bookmarks');
+    if(raw) bookmarks = JSON.parse(raw);
+  }catch(e){ bookmarks = {}; }
+
+  function saveBookmarks(){
+    try{ localStorage.setItem('innova_bookmarks', JSON.stringify(bookmarks)); }catch(e){}
+  }
+  function wireBookmarks(){
+    document.querySelectorAll('[data-bookmark]').forEach(function(btn){
+      var key = btn.getAttribute('data-bookmark');
+      if(bookmarks[key]) btn.classList.add('saved');
+      btn.onclick = function(){
+        bookmarks[key] = !bookmarks[key];
+        btn.classList.toggle('saved');
+        saveBookmarks();
+      };
+    });
+  }
+
+  /* ---------- theme ---------- */
+  var root = document.documentElement;
+  function applyThemeIcon(){
+    var isLight = root.getAttribute('data-theme') === 'light';
+    document.getElementById('themeIcon').innerHTML = isLight
+      ? '<circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+      : '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';
+  }
+  try{
+    var savedTheme = localStorage.getItem('innova_theme');
+    if(savedTheme) root.setAttribute('data-theme', savedTheme);
+  }catch(e){}
+  applyThemeIcon();
+  document.getElementById('themeToggle').addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    applyThemeIcon();
+    try{ localStorage.setItem('innova_theme', next); }catch(e){}
+  });
+
+  /* ---------- mobile drawer ---------- */
+  var drawer = document.getElementById('drawer');
+  document.getElementById('navToggle').onclick = function(){ drawer.classList.add('open'); };
+  document.getElementById('drawerClose').onclick = function(){ drawer.classList.remove('open'); };
+  drawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ drawer.classList.remove('open'); }); });
+
+  /* ---------- active nav link on scroll ---------- */
+  var navLinks = document.querySelectorAll('.nav-links a');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var current = sections[0] && sections[0].id;
+    sections.forEach(function(s){ if(pos >= s.offsetTop) current = s.id; });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#'+current);
+    });
+  }, {passive:true});
+
+  /* ---------- notifications dropdown ---------- */
+  var notifBtn = document.getElementById('notifBtn'), notifPanel = document.getElementById('notifPanel');
+  notifBtn.addEventListener('click', function(e){ e.stopPropagation(); notifPanel.classList.toggle('open'); });
+  document.addEventListener('click', function(){ notifPanel.classList.remove('open'); });
+  notifPanel.addEventListener('click', function(e){ e.stopPropagation(); });
+
+  /* ---------- login modal ---------- */
+  var loginOverlay = document.getElementById('loginOverlay');
+  function openLogin(){ loginOverlay.classList.add('open'); }
+  function closeLogin(){ loginOverlay.classList.remove('open'); }
+  ['loginBtn','loginBtnM','footLogin'].forEach(function(id){
+    var b=document.getElementById(id); if(b) b.addEventListener('click', function(ev){ ev.preventDefault(); openLogin(); });
+  });
+  document.getElementById('loginClose').onclick = closeLogin;
+  loginOverlay.addEventListener('click', function(e){ if(e.target===loginOverlay) closeLogin(); });
+
+  ['startBtn','startBtnM','heroStart','ctaStart','footStart'].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b) b.addEventListener('click', function(ev){ ev.preventDefault(); document.getElementById('practice').scrollIntoView({behavior:'smooth'}); });
+  });
+
+  /* ---------- practice tabs ---------- */
+  document.getElementById('practiceTabs').addEventListener('click', function(e){
+    var btn = e.target.closest('button'); if(!btn) return;
+    this.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('#panel-dashboard, #panel-playground').forEach(function(p){ p.classList.remove('active'); });
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+  });
+
+  /* ---------- course level tabs ---------- */
+  document.getElementById('courseTabs').addEventListener('click', function(e){
+    var btn = e.target.closest('button'); if(!btn) return;
+    this.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    renderCourses(btn.dataset.level);
+  });
+
+  /* ---------- global search ---------- */
+  document.getElementById('globalSearch').addEventListener('input', function(e){
+    var v = e.target.value.trim().toLowerCase();
+    renderLanguages(v);
+    renderProjects(v);
+  });
+
+  /* ---------- playground ---------- */
+  var pgLang = document.getElementById('pgLang'), pgEditor = document.getElementById('pgEditor'),
+      pgConsole = document.getElementById('pgConsole'), pgAssistNote = document.getElementById('pgAssistNote');
+
+  function loadStarter(){ pgEditor.value = starterCode[pgLang.value]; }
+  loadStarter();
+  pgLang.addEventListener('change', loadStarter);
+  document.getElementById('pgReset').addEventListener('click', function(){ loadStarter(); pgConsole.textContent='// Output will appear here after you run your code.'; pgAssistNote.style.display='none'; });
+
+  document.getElementById('pgRun').addEventListener('click', function(){
+    var code = pgEditor.value;
+    var lang = pgLang.value;
+    var out = [];
+    var match = code.match(/"([^"]*)"|'([^']*)'|`([^`]*)`/g);
+    if(lang === 'python' || lang === 'javascript'){
+      var printMatches = code.match(/(print|console\.log)\(([^)]*)\)/g) || [];
+      if(printMatches.length){
+        printMatches.forEach(function(m){
+          var inner = m.replace(/^(print|console\.log)\(/,'').replace(/\)$/,'');
+          out.push(simulateString(inner));
+        });
+      } else if(match){
+        out.push(simulateString(match[0]));
+      } else {
+        out.push('Program ran with no output. Add a print/console.log statement to see a result.');
+      }
+    } else if(lang==='cpp' || lang==='java'){
+      var coutMatch = code.match(/(cout\s*<<|System\.out\.println\()([^;()]*)/);
+      if(coutMatch){
+        out.push(simulateString(coutMatch[2]));
+      } else {
+        out.push('Program compiled and ran with no captured output.');
+      }
+    }
+    pgConsole.textContent = out.join('\n') + '\n\n> Process finished with exit code 0';
+  });
+
+  function simulateString(s){
+    var strMatch = s.match(/"([^"]*)"|'([^']*)'|`([^`]*)`/);
+    if(strMatch) return (strMatch[1]||strMatch[2]||strMatch[3]);
+    return s.trim();
+  }
+
+  document.getElementById('pgAssist').addEventListener('click', function(){
+    pgAssistNote.style.display='flex';
+    pgAssistNote.innerHTML = '<span>🤖</span><div><strong>AI Assistant:</strong> This looks like a simple function that returns a formatted greeting. Try changing the input, or ask the floating assistant to explain any line in beginner-friendly terms.</div>';
+    openAssist();
+    pushBotMessage('Looking at your '+pgLang.value+' code — want me to explain a specific line, or suggest an improvement?');
+  });
+
+  /* ---------- floating AI assistant ---------- */
+  var assistPanel = document.getElementById('assistPanel'), assistBody = document.getElementById('assistBody');
+  function openAssist(){ assistPanel.classList.add('open'); }
+  document.getElementById('fabBtn').addEventListener('click', function(){ assistPanel.classList.toggle('open'); });
+  document.getElementById('assistClose').addEventListener('click', function(){ assistPanel.classList.remove('open'); });
+
+  function pushUserMessage(text){
+    assistBody.appendChild(el('<div class="msg user">'+text+'</div>'));
+    assistBody.scrollTop = assistBody.scrollHeight;
+  }
+  function pushBotMessage(text){
+    assistBody.appendChild(el('<div class="msg bot">'+text+'</div>'));
+    assistBody.scrollTop = assistBody.scrollHeight;
+  }
+
+  var canned = {
+    explain: {u:"Can you explain a concept for me?", b:"Sure — tell me the topic (like recursion, or async/await) in the playground chat, and I'll break it into a plain-language explanation with a small example."},
+    debug: {u:"Can you help debug my code?", b:"Paste the error message and the line it points to. I'll usually spot whether it's a typo, a type mismatch, or a logic issue, and explain the fix step by step."},
+    translate: {u:"Can you translate my code to another language?", b:"Pick the target language in the Playground selector and share the snippet — I'll translate it and flag anything that doesn't map one-to-one."},
+    exercise: {u:"Can you give me a practice exercise?", b:"Try this: write a function that returns the second-largest number in a list without sorting it. Want a hint, or a harder version?"}
+  };
+  document.querySelector('.assist-quick').addEventListener('click', function(e){
+    var btn = e.target.closest('button'); if(!btn) return;
+    var pair = canned[btn.dataset.q];
+    pushUserMessage(pair.u);
+    setTimeout(function(){ pushBotMessage(pair.b); }, 400);
+  });
+
+  /* ================= i18n ================= */
+  var translations = {
+    en: {
+      "nav.home":"Home","nav.courses":"Courses","nav.languages":"Programming Languages","nav.ai":"AI Learning",
+      "nav.practice":"Practice","nav.projects":"Projects","nav.community":"Community","nav.resources":"Resources",
+      "nav.login":"Log in","nav.start":"Get Started",
+      "login.google":"Continue with Google","login.github":"Continue with GitHub","login.or":"or with email",
+      "login.email":"Email","login.password":"Password",
+      "hero.title":"Learn to code.<br>Build with AI.<br>Create the future.",
+      "hero.sub":"Master programming languages, sharpen real coding skills, and learn how to put Artificial Intelligence to work building smarter software — one project at a time.",
+      "hero.cta1":"Start Learning","hero.cta2":"Explore Courses",
+      "languages.title":"Programming languages","languages.sub":"Pick a language and follow a structured path from first line of code to production-ready projects.",
+      "ai.title":"Learn to build with AI","ai.sub":"AI is now part of the developer toolkit. Learn to use it well — not just to generate code, but to think alongside it.",
+      "practice.title":"Practice","practice.sub":"Track your progress and write real code, right in the browser.",
+      "courses.title":"Courses","courses.sub":"Structured paths from your first \"hello world\" to shipping AI-powered applications.",
+      "projects.title":"Projects","projects.sub":"Apply what you've learned to something real — and put it in your portfolio.",
+      "resources.title":"Resources","resources.sub":"Everything that keeps you moving between lessons.",
+      "resources.tabGuides":"Guides","resources.tabBlog":"Blog","resources.tabInterview":"Interview Prep","resources.tabCareer":"Career Paths",
+      "community.title":"Community","community.sub":"Chat with other learners, join a study group, or get your code reviewed. Sign in to take part.",
+      "community.lockedTitle":"Sign in to join the community",
+      "community.lockedBody":"Chat, study groups, and peer code review are open to signed-in learners with a Google, GitHub, or email account.",
+      "community.tabChat":"Chat","community.tabGroups":"Study Groups","community.tabReview":"Peer Code Review",
+      "community.placeholder":"Say something to the community…","community.send":"Send",
+      "nav.aitools":"AI Tools","nav.workspace":"Workspace",
+      "aitools.title":"AI Developer Tools","aitools.sub":"A full AI toolkit for building real software — from a first idea to shipped code, without leaving the platform.",
+      "aitools.note":"Demo mode: every tool below runs locally in your browser and generates a realistic starter output instantly — no account or API key needed. Wire in a real model later to make them fully live.",
+      "workspace.title":"Workspace","workspace.sub":"A small IDE for your own projects — files, an editor, a live preview, a terminal, and an AI assistant that knows what you're working on."
+    },
+    fr: {
+      "nav.home":"Accueil","nav.courses":"Cours","nav.languages":"Langages","nav.ai":"Apprendre l'IA",
+      "nav.practice":"Pratique","nav.projects":"Projets","nav.community":"Communauté","nav.resources":"Ressources",
+      "nav.login":"Connexion","nav.start":"Commencer",
+      "login.google":"Continuer avec Google","login.github":"Continuer avec GitHub","login.or":"ou avec un e-mail",
+      "login.email":"E-mail","login.password":"Mot de passe",
+      "hero.title":"Apprends à coder.<br>Construis avec l'IA.<br>Crée le futur.",
+      "hero.sub":"Maîtrise les langages de programmation, développe de vraies compétences en code, et apprends à utiliser l'IA pour créer des logiciels plus intelligents.",
+      "hero.cta1":"Commencer à apprendre","hero.cta2":"Explorer les cours",
+      "languages.title":"Langages de programmation","languages.sub":"Choisis un langage et suis un parcours structuré, de ta première ligne de code à des projets prêts pour la production.",
+      "ai.title":"Apprendre à construire avec l'IA","ai.sub":"L'IA fait maintenant partie des outils du développeur. Apprends à bien l'utiliser — pas seulement à générer du code, mais à réfléchir avec elle.",
+      "practice.title":"Pratique","practice.sub":"Suis ta progression et écris du vrai code, directement dans le navigateur.",
+      "courses.title":"Cours","courses.sub":"Des parcours structurés de ton premier \"hello world\" jusqu'à des applications propulsées par l'IA.",
+      "projects.title":"Projets","projects.sub":"Applique ce que tu as appris à quelque chose de réel — et ajoute-le à ton portfolio.",
+      "resources.title":"Ressources","resources.sub":"Tout ce qu'il faut pour avancer entre deux leçons.",
+      "resources.tabGuides":"Guides","resources.tabBlog":"Blog","resources.tabInterview":"Entretiens","resources.tabCareer":"Parcours de carrière",
+      "community.title":"Communauté","community.sub":"Discute avec d'autres apprenants, rejoins un groupe d'étude, ou fais relire ton code. Connecte-toi pour participer.",
+      "community.lockedTitle":"Connecte-toi pour rejoindre la communauté",
+      "community.lockedBody":"Le chat, les groupes d'étude et la relecture de code sont ouverts aux apprenants connectés via Google, GitHub ou e-mail.",
+      "community.tabChat":"Chat","community.tabGroups":"Groupes d'étude","community.tabReview":"Relecture de code",
+      "community.placeholder":"Dis quelque chose à la communauté…","community.send":"Envoyer",
+      "nav.aitools":"Outils IA","nav.workspace":"Espace de travail",
+      "aitools.title":"Outils IA pour développeurs","aitools.sub":"Une boîte à outils IA complète pour construire de vrais logiciels — de l'idée jusqu'au code livré, sans quitter la plateforme.",
+      "aitools.note":"Mode démo : chaque outil ci-dessous s'exécute localement dans votre navigateur et génère un résultat de départ réaliste instantanément — aucun compte ni clé API requis.",
+      "workspace.title":"Espace de travail","workspace.sub":"Un petit IDE pour vos projets — fichiers, éditeur, aperçu en direct, terminal, et un assistant IA qui connaît votre travail."
+    },
+    ar: {
+      "nav.home":"الرئيسية","nav.courses":"الدورات","nav.languages":"لغات البرمجة","nav.ai":"تعلّم الذكاء الاصطناعي",
+      "nav.practice":"التدريب","nav.projects":"المشاريع","nav.community":"المجتمع","nav.resources":"الموارد",
+      "nav.login":"تسجيل الدخول","nav.start":"ابدأ الآن",
+      "login.google":"المتابعة عبر Google","login.github":"المتابعة عبر GitHub","login.or":"أو عبر البريد الإلكتروني",
+      "login.email":"البريد الإلكتروني","login.password":"كلمة المرور",
+      "hero.title":"تعلّم البرمجة.<br>ابنِ باستخدام الذكاء الاصطناعي.<br>اصنع المستقبل.",
+      "hero.sub":"أتقن لغات البرمجة، طوّر مهارات حقيقية في الكود، وتعلّم كيف توظّف الذكاء الاصطناعي لبناء برامج أذكى — مشروعًا تلو الآخر.",
+      "hero.cta1":"ابدأ التعلّم","hero.cta2":"استكشف الدورات",
+      "languages.title":"لغات البرمجة","languages.sub":"اختر لغة واتبع مسارًا منظّمًا من أول سطر كود إلى مشاريع جاهزة للإنتاج.",
+      "ai.title":"تعلّم البناء باستخدام الذكاء الاصطناعي","ai.sub":"أصبح الذكاء الاصطناعي جزءًا من أدوات المطوّر. تعلّم استخدامه جيدًا — ليس فقط لتوليد الكود، بل للتفكير معه.",
+      "practice.title":"التدريب","practice.sub":"تابع تقدّمك واكتب كودًا حقيقيًا مباشرة من المتصفح.",
+      "courses.title":"الدورات","courses.sub":"مسارات منظّمة من أول \"hello world\" إلى تطبيقات مدعومة بالذكاء الاصطناعي.",
+      "projects.title":"المشاريع","projects.sub":"طبّق ما تعلّمته على شيء حقيقي — وأضفه إلى ملفك الشخصي.",
+      "resources.title":"الموارد","resources.sub":"كل ما يساعدك على المتابعة بين الدروس.",
+      "resources.tabGuides":"أدلة","resources.tabBlog":"المدونة","resources.tabInterview":"تحضير المقابلات","resources.tabCareer":"المسارات المهنية",
+      "community.title":"المجتمع","community.sub":"تحدّث مع متعلّمين آخرين، انضم لمجموعة دراسية، أو اطلب مراجعة كودك. سجّل الدخول للمشاركة.",
+      "community.lockedTitle":"سجّل الدخول للانضمام إلى المجتمع",
+      "community.lockedBody":"الدردشة، المجموعات الدراسية، ومراجعة الكود متاحة للمتعلّمين المسجّلين عبر Google أو GitHub أو البريد الإلكتروني.",
+      "community.tabChat":"الدردشة","community.tabGroups":"مجموعات دراسية","community.tabReview":"مراجعة الكود",
+      "community.placeholder":"اكتب شيئًا للمجتمع…","community.send":"إرسال",
+      "nav.aitools":"أدوات AI","nav.workspace":"مساحة العمل",
+      "aitools.title":"أدوات الذكاء الاصطناعي للمطورين","aitools.sub":"مجموعة أدوات ذكاء اصطناعي كاملة لبناء برامج حقيقية — من الفكرة إلى الكود الجاهز، دون مغادرة المنصة.",
+      "aitools.note":"وضع تجريبي: كل أداة أدناه تعمل محليًا داخل متصفحك وتولّد نتيجة أولية واقعية فورًا — بدون حساب أو مفتاح API.",
+      "workspace.title":"مساحة العمل","workspace.sub":"بيئة تطوير صغيرة لمشاريعك — ملفات، محرر كود، معاينة حية، طرفية، ومساعد ذكاء اصطناعي يعرف ما تعمل عليه."
+    }
+  };
+  var langOrder = ['en','fr','ar'];
+  var currentLang = 'en';
+  try{ var sl = localStorage.getItem('innova_lang'); if(sl && translations[sl]) currentLang = sl; }catch(e){}
+
+  function applyLang(lang){
+    currentLang = lang;
+    var dict = translations[lang] || translations.en;
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    document.getElementById('langSwitch').textContent = lang.toUpperCase();
+    document.querySelectorAll('[data-i18n]').forEach(function(elm){
+      var key = elm.getAttribute('data-i18n');
+      if(dict[key]) elm.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(elm){
+      var key = elm.getAttribute('data-i18n-ph');
+      if(dict[key]) elm.setAttribute('placeholder', dict[key]);
+    });
+    try{ localStorage.setItem('innova_lang', lang); }catch(e){}
+  }
+  applyLang(currentLang);
+  document.getElementById('langSwitch').addEventListener('click', function(){
+    var idx = langOrder.indexOf(currentLang);
+    applyLang(langOrder[(idx+1) % langOrder.length]);
+  });
+
+  /* ================= AUTH (demo only) ================= */
+  var currentUser = null;
+  try{
+    var ru = localStorage.getItem('innova_user');
+    if(ru) currentUser = JSON.parse(ru);
+  }catch(e){}
+
+  function initials(name){
+    return (name||'?').split(' ').map(function(p){return p[0];}).join('').slice(0,2).toUpperCase();
+  }
+
+  function updateAuthUI(){
+    var guest = document.getElementById('guestActions'), userA = document.getElementById('userActions');
+    var locked = document.getElementById('communityLocked'), unlocked = document.getElementById('communityUnlocked');
+    if(currentUser){
+      guest.style.display = 'none';
+      userA.style.display = 'flex';
+      document.getElementById('avatarBtn').textContent = initials(currentUser.name);
+      locked.style.display = 'none';
+      unlocked.style.display = 'block';
+      if(!chatSeeded){ seedChat(); chatSeeded = true; }
+    } else {
+      guest.style.display = 'flex';
+      userA.style.display = 'none';
+      locked.style.display = 'block';
+      unlocked.style.display = 'none';
+    }
+  }
+
+  function loginAs(method, name){
+    currentUser = {name: name, method: method};
+    try{ localStorage.setItem('innova_user', JSON.stringify(currentUser)); }catch(e){}
+    updateAuthUI();
+    closeLogin();
+  }
+
+  document.getElementById('googleLogin').addEventListener('click', function(){ loginAs('Google', 'Alex Morgan'); });
+  document.getElementById('githubLogin').addEventListener('click', function(){ loginAs('GitHub', 'Alex Morgan'); });
+  document.getElementById('loginSubmit').addEventListener('click', function(e){
+    e.preventDefault();
+    var email = document.getElementById('loginEmail').value.trim();
+    loginAs('Email', email ? email.split('@')[0] : 'Learner');
+  });
+  document.getElementById('communityLoginBtn').addEventListener('click', openLogin);
+  document.getElementById('logoutBtn').addEventListener('click', function(){
+    currentUser = null;
+    try{ localStorage.removeItem('innova_user'); }catch(e){}
+    updateAuthUI();
+    document.getElementById('profilePanel').classList.remove('open');
+  });
+  document.getElementById('avatarBtn').addEventListener('click', function(e){
+    e.stopPropagation();
+    document.getElementById('profilePanel').classList.toggle('open');
+  });
+  document.getElementById('profilePanel').addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('click', function(){ document.getElementById('profilePanel').classList.remove('open'); });
+
+  /* profile modal */
+  var profileOverlay = document.getElementById('profileOverlay');
+  document.getElementById('openProfile').addEventListener('click', function(){
+    if(!currentUser) return;
+    document.getElementById('profileAvatar').textContent = initials(currentUser.name);
+    document.getElementById('profileName').textContent = currentUser.name;
+    document.getElementById('profileMethod').textContent = 'Signed in with ' + currentUser.method;
+    var keys = Object.keys(bookmarks).filter(function(k){ return bookmarks[k]; });
+    document.getElementById('profileBookmarkCount').textContent = keys.length;
+    document.getElementById('profileBookmarkList').innerHTML = keys.length
+      ? keys.map(function(k){ return '<div style="padding:6px 0;border-bottom:1px solid var(--line-soft);">'+k.replace(/^(lang|course|proj)-/,'').replace(/-/g,' ')+'</div>'; }).join('')
+      : '<p>No bookmarks yet.</p>';
+    profileOverlay.classList.add('open');
+  });
+  document.getElementById('profileClose').addEventListener('click', function(){ profileOverlay.classList.remove('open'); });
+  profileOverlay.addEventListener('click', function(e){ if(e.target===profileOverlay) profileOverlay.classList.remove('open'); });
+  document.getElementById('scrollCommunity').addEventListener('click', function(){
+    document.getElementById('community').scrollIntoView({behavior:'smooth'});
+  });
+
+  /* ================= COMMUNITY ================= */
+  var chatSeeded = false;
+  var chatLog = document.getElementById('chatLog');
+  var communityBotReplies = [
+    "Welcome! What are you learning this week?",
+    "Nice — if you get stuck, post your code in Peer Code Review.",
+    "That's a common question in the Python Beginners Circle group too.",
+    "Good luck — you've got a 7-day streak going, keep it up!"
+  ];
+  function seedChat(){
+    appendChat('Sofia L.', 'Anyone else doing the AI Fundamentals course this week?', false);
+    appendChat('Rayan T.', 'Yes! Just finished lesson 3, the prompting section is great.', false);
+  }
+  function appendChat(name, text, isMe){
+    var row = el('<div class="chat-msg'+(isMe?' me':'')+'"><div><div class="chat-name">'+name+'</div><div class="chat-bubble">'+text+'</div></div></div>');
+    chatLog.appendChild(row);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  document.getElementById('chatForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var input = document.getElementById('chatInput');
+    var val = input.value.trim();
+    if(!val || !currentUser) return;
+    appendChat(currentUser.name, val, true);
+    input.value = '';
+    setTimeout(function(){
+      appendChat('Community Bot', communityBotReplies[Math.floor(Math.random()*communityBotReplies.length)], false);
+    }, 700);
+  });
+
+  document.getElementById('communityTabs').addEventListener('click', function(e){
+    var btn = e.target.closest('button'); if(!btn) return;
+    this.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('#cpanel-chat,#cpanel-groups,#cpanel-review').forEach(function(p){ p.classList.remove('active'); });
+    document.getElementById('cpanel-'+btn.dataset.tab).classList.add('active');
+  });
+
+  document.getElementById('communityUnlocked').addEventListener('click', function(e){
+    var jb = e.target.closest('.join-btn');
+    if(jb){ jb.textContent = jb.textContent === 'Join' ? 'Joined' : 'Join'; jb.classList.toggle('btn-solid'); jb.classList.toggle('btn-outline'); return; }
+    var rb = e.target.closest('.review-btn');
+    if(rb){
+      openAssist();
+      pushBotMessage('Opened that snippet for review — I\'d start by checking the base case and how the function handles an empty input.');
+    }
+  });
+  var shareCodeBtn = document.getElementById('shareCodeBtn');
+  if(shareCodeBtn) shareCodeBtn.addEventListener('click', function(){
+    appendChat(currentUser ? currentUser.name : 'You', 'Shared a snippet in Peer Code Review — take a look when you can!', true);
+    document.querySelector('[data-tab="chat"]').click();
+  });
+
+  document.getElementById('challengeFriendBtn').addEventListener('click', function(){
+    pushBotMessage('Challenge link ready — share it with a friend to compare xp this week (demo only, no link is actually sent).');
+    openAssist();
+  });
+
+  /* ================= RESOURCE TABS ================= */
+  document.getElementById('resourceTabs').addEventListener('click', function(e){
+    var btn = e.target.closest('button'); if(!btn) return;
+    this.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('#rpanel-guides,#rpanel-blog,#rpanel-interview,#rpanel-career').forEach(function(p){ p.classList.remove('active'); });
+    document.getElementById('rpanel-'+btn.dataset.rtab).classList.add('active');
+  });
+
+  /* ================= ACCORDION ================= */
+  document.getElementById('interviewAccordion').addEventListener('click', function(e){
+    var q = e.target.closest('.accordion-q'); if(!q) return;
+    q.parentElement.classList.toggle('open');
+  });
+
+  /* ================= PLAYGROUND EXTRAS ================= */
+  var lineExplanations = {
+    python:["Defines a function.", "Formats and returns a string using an f-string.", "Calls the function and prints its result."],
+    javascript:["Defines a function.", "Returns a template-literal string.", "Calls the function and logs the result to the console."],
+    cpp:["Includes the standard I/O library.", "Brings the std namespace into scope.", "Entry point of the program.", "Prints text to the console.", "Returns 0 to signal success."],
+    java:["Declares the class.", "Entry point of the program.", "Prints a line to the console."]
+  };
+  document.getElementById('explainLineBtn').addEventListener('click', function(){
+    var n = parseInt(document.getElementById('explainLineNum').value, 10);
+    var lines = pgEditor.value.split('\n');
+    var idx = (n && n >= 1 && n <= lines.length) ? n-1 : 0;
+    var arr = lineExplanations[pgLang.value] || [];
+    var explanation = arr[idx] || 'This line runs as part of the program\'s normal flow — nothing unusual to flag here.';
+    openAssist();
+    pushUserMessage('Explain line ' + (idx+1) + ': <span class="mono">' + (lines[idx]||'').trim().slice(0,40) + '</span>');
+    setTimeout(function(){ pushBotMessage(explanation); }, 400);
+  });
+
+  var exercises = {
+    python:["Write a function that reverses a string without using [::-1].","Write a function that checks if a number is prime.","Write a function that counts vowels in a sentence."],
+    javascript:["Write a function that removes duplicates from an array.","Write a function that checks if a string is a palindrome.","Write a function that debounces another function."],
+    cpp:["Write a function that finds the largest element in an array.","Implement a simple linked list insert.","Write a function that swaps two variables without a temp variable."],
+    java:["Write a method that reverses an integer.","Implement a basic Stack using an array.","Write a method that checks for balanced parentheses."]
+  };
+  document.getElementById('genExerciseBtn').addEventListener('click', function(){
+    var arr = exercises[pgLang.value] || exercises.python;
+    var ex = arr[Math.floor(Math.random()*arr.length)];
+    openAssist();
+    pushBotMessage('Practice exercise: ' + ex);
+  });
+
+  /* ================= SHARED HELPERS ================= */
+  function copyText(text, btn){
+    var reset = btn.textContent;
+    function done(ok){ btn.textContent = ok ? 'Copied!' : 'Copy failed'; setTimeout(function(){ btn.textContent = reset; }, 1400); }
+    try{
+      navigator.clipboard.writeText(text).then(function(){done(true);}, function(){done(false);});
+    }catch(e){ done(false); }
+  }
+  function downloadText(filename, content){
+    var blob = new Blob([content], {type:'text/plain'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function highlightCode(code, lang){
+    var esc = escapeHtml(code);
+    esc = esc.replace(/(\/\/[^\n]*|#[^\n]*)/g, '<span class="code-com">$1</span>');
+    esc = esc.replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g, '<span class="code-str">$1</span>');
+    var kws = ['def','return','if','elif','else','for','while','function','const','let','var','class','import','from','public','static','void','int','string','new','try','catch','print','console','include','using','namespace','SELECT','FROM','WHERE','CREATE','TABLE','INSERT','INTO','VALUES','echo','require','extends','private','this','self'];
+    var kwRe = new RegExp('\\b('+kws.join('|')+')\\b','g');
+    esc = esc.replace(kwRe, function(m){ return '<span class="code-kw">'+m+'</span>'; });
+    esc = esc.replace(/\b(\d+)\b/g, '<span class="code-num">$1</span>');
+    return esc;
+  }
+  function toIdentifier(desc){
+    var words = (desc||'thing').toLowerCase().replace(/[^a-z0-9 ]/g,'').split(' ').filter(Boolean).slice(0,3);
+    if(!words.length) words = ['thing'];
+    return words.map(function(w,i){ return i===0 ? w : w.charAt(0).toUpperCase()+w.slice(1); }).join('');
+  }
+
+  /* ================= AI LOG / RECENT FILES / PROJECTS (shared storage) ================= */
+  function loadJSON(key, fallback){ try{ var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; } }
+  function saveJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+  function pushAiLog(tool, input){
+    var log = loadJSON('innova_ai_log', []);
+    log.unshift({tool:tool, input:(input||'(no input)').slice(0,70)});
+    saveJSON('innova_ai_log', log.slice(0,8));
+    refreshDashboardExtras();
+  }
+  function pushRecentFile(project, file){
+    var rf = loadJSON('innova_recent_files', []);
+    rf.unshift({project:project, file:file});
+    saveJSON('innova_recent_files', rf.slice(0,8));
+    refreshDashboardExtras();
+  }
+
+  /* ================= AI GENERATORS (client-side simulated) ================= */
+  function genCode(desc, lang, framework){
+    var d = (desc||'a simple utility').trim();
+    var name = toIdentifier(d);
+    if(/todo/i.test(d) && lang==='javascript') return 'let todos = [];\n\nfunction addTodo(text) {\n  todos.push({ text: text, done: false });\n  render();\n}\n\nfunction render() {\n  console.log("Todos:", todos);\n}\n\naddTodo("' + d + '");';
+    if(/todo/i.test(d) && lang==='python') return 'todos = []\n\ndef add_todo(text):\n    todos.append({"text": text, "done": False})\n    print("Todos:", todos)\n\nadd_todo("' + d + '")';
+    if(/calculat/i.test(d) && lang==='javascript') return 'function calculate(a, b, op) {\n  switch (op) {\n    case "+": return a + b;\n    case "-": return a - b;\n    case "*": return a * b;\n    case "/": return b !== 0 ? a / b : "Cannot divide by zero";\n  }\n}\n\nconsole.log(calculate(4, 2, "+"));';
+    if(/calculat/i.test(d) && lang==='python') return 'def calculate(a, b, op):\n    if op == "+": return a + b\n    if op == "-": return a - b\n    if op == "*": return a * b\n    if op == "/": return a / b if b != 0 else "Cannot divide by zero"\n\nprint(calculate(4, 2, "+"))';
+    if(/(api|fetch|request)/i.test(d) && lang==='javascript') return 'async function fetchData(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error("Request failed: " + res.status);\n  return res.json();\n}\n\nfetchData("/api/example").then(console.log).catch(console.error);';
+    var fw = framework && framework !== 'none' ? ' (' + framework + ' style)' : '';
+    var templates = {
+      javascript: '// Generated for: ' + d + fw + '\nfunction ' + name + '() {\n  // TODO: implement — ' + d + '\n  console.log("Running ' + name + '...");\n}\n\n' + name + '();',
+      python: '# Generated for: ' + d + fw + '\ndef ' + name + '():\n    """' + d + '"""\n    print("Running ' + name + '...")\n\n' + name + '()',
+      java: '// Generated for: ' + d + fw + '\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println("Running: ' + d + '");\n    }\n}',
+      cpp: '// Generated for: ' + d + fw + '\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Running: ' + d + '" << endl;\n    return 0;\n}',
+      php: '<?php\n// Generated for: ' + d + fw + '\nfunction ' + name + '() {\n    echo "Running: ' + d + '";\n}\n\n' + name + '();',
+      html: '<!DOCTYPE html>\n<html>\n<head>\n<title>' + d + '</title>\n<style>\n  body{font-family:sans-serif;background:#0B0F0D;color:#eee;padding:40px;}\n</style>\n</head>\n<body>\n  <h1>' + d + '</h1>\n  <p>Generated starter page for: ' + d + '</p>\n</body>\n</html>'
+    };
+    return templates[lang] || templates.javascript;
+  }
+  var extMap = {javascript:'js',python:'py',java:'java',cpp:'cpp',php:'php',html:'html'};
+
+  function genWebsite(idea){
+    var d = (idea || 'a simple website').trim();
+    var html = '<header>\n  <h1>' + d + '</h1>\n  <p>Welcome — this page was generated from your idea.</p>\n</header>\n<main>\n  <section class="card">\n    <h2>About</h2>\n    <p>This is a starter layout for: ' + d + '.</p>\n  </section>\n  <button id="cta">Get Started</button>\n</main>';
+    var css = 'body{font-family:sans-serif;background:#0B0F0D;color:#EAEAEA;margin:0;padding:40px;line-height:1.6;}\nheader{text-align:center;margin-bottom:32px;}\n.card{background:#111815;border:1px solid #223028;border-radius:14px;padding:24px;max-width:520px;margin:0 auto 24px;}\nbutton{display:block;margin:0 auto;background:#22C55E;border:none;padding:12px 22px;border-radius:999px;color:#062411;font-weight:700;cursor:pointer;}';
+    var js = 'document.getElementById("cta").addEventListener("click", function(){\n  alert("Thanks for trying: ' + d.replace(/"/g,'') + '");\n});';
+    return {html:html, css:css, js:js};
+  }
+
+  var projectTemplates = {
+    web: function(){ return {
+      'index.html':'<!DOCTYPE html>\n<html>\n<head>\n<meta charset="UTF-8">\n<title>My App</title>\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n<h1>My App</h1>\n<script src="script.js"><\/script>\n</body>\n</html>',
+      'style.css':'body{font-family:sans-serif;background:#0B0F0D;color:#eee;padding:40px;}',
+      'script.js':'console.log("App started");',
+      'README.md':'# My App\n\nOpen index.html in a browser to run.'
+    };},
+    api: function(){ return {
+      'server.js':'const express = require("express");\nconst app = express();\napp.use(express.json());\n\napp.get("/api/items", (req, res) => res.json([]));\napp.post("/api/items", (req, res) => res.status(201).json(req.body));\n\napp.listen(3000, () => console.log("Server on port 3000"));',
+      'package.json':'{\n  "name": "my-api",\n  "version": "1.0.0",\n  "dependencies": { "express": "^4.18.0" }\n}',
+      'README.md':'# API\n\nRun with: npm install && node server.js'
+    };},
+    mobile: function(){ return {
+      'App.js':'export default function App() {\n  return (\n    <View>\n      <Text>Welcome to My App</Text>\n    </View>\n  );\n}',
+      'package.json':'{\n  "name": "my-mobile-app",\n  "version": "1.0.0"\n}',
+      'README.md':'# Mobile App (starter)\n\nA cross-platform starting point.'
+    };},
+    cli: function(){ return {
+      'main.py':'import sys\n\ndef main():\n    print("Hello from your CLI tool!")\n\nif __name__ == "__main__":\n    main()',
+      'README.md':'# CLI Tool\n\nRun with: python main.py'
+    };}
+  };
+
+  function debugCode(code, lang){
+    var open = (code.match(/\(/g)||[]).length, close = (code.match(/\)/g)||[]).length;
+    var openB = (code.match(/\{/g)||[]).length, closeB = (code.match(/\}/g)||[]).length;
+    if(open !== close){
+      return {issue:'Mismatched parentheses', why:'Your code has ' + open + ' "(" but ' + close + ' ")" — one call or expression is missing its closing bracket.', fix:'Count each opening parenthesis back to its matching close, starting from the top of the file.', fixed: code};
+    }
+    if(openB !== closeB){
+      return {issue:'Mismatched braces', why:'Your code has ' + openB + ' "{" but ' + closeB + ' "}" — a block is not properly closed.', fix:'Add the missing brace to close the block it belongs to.', fixed: code};
+    }
+    if(lang==='python'){
+      var lines = code.split('\n');
+      for(var i=0;i<lines.length;i++){
+        if(/^\s*(def|if|elif|else|for|while|class)\b.*[^:]\s*$/.test(lines[i]) && lines[i].trim() !== ''){
+          var fixedLines = lines.slice();
+          fixedLines[i] = lines[i].replace(/\s*$/, ':');
+          return {issue:'Missing colon', why:'Line ' + (i+1) + ' starts a block (' + lines[i].trim().split(' ')[0] + ') but does not end with ":".', fix:'Add a colon at the end of that line.', fixed: fixedLines.join('\n')};
+        }
+      }
+    }
+    if(/console\.log\(([a-zA-Z_]\w*)\)/.test(code) === false && /==\s*[^=]/.test(code) && lang==='javascript'){
+      return {issue:'Loose equality (==)', why:'Using == instead of === can silently convert types and hide bugs (e.g. "0" == 0 is true).', fix:'Switch == to === (and != to !==) unless you specifically need type coercion.', fixed: code.replace(/([^=!])==([^=])/g, '$1===$2')};
+    }
+    return {issue:'No obvious syntax error found', why:'Brackets and basic structure look balanced. The bug may be logical rather than syntactic — for example a variable used before it is assigned, or a condition that never becomes true.', fix:'Add a print/console.log right before the line that misbehaves and check the values going in — that usually narrows it down fast.', fixed: code};
+  }
+
+  function explainCodeLines(code, level){
+    var lines = code.split('\n').filter(function(l){ return l.trim() !== ''; }).slice(0,14);
+    return lines.map(function(line){
+      var t = line.trim();
+      var exp;
+      if(/^(def|function)\b/.test(t)) exp = level==='advanced' ? 'Declares a function — introduces a new scope and callable unit.' : 'This starts a function — a reusable block of code you can call by name.';
+      else if(/^(class)\b/.test(t)) exp = 'Defines a class — a blueprint for creating objects with shared behavior.';
+      else if(/^(import|from|require|include)\b/.test(t) || /require\(/.test(t)) exp = 'Brings in code from another file or library so you can use it here.';
+      else if(/^(if|elif|else if)\b/.test(t)) exp = level==='beginner' ? 'Checks a condition — the code below only runs if it is true.' : 'Conditional branch controlling which path executes.';
+      else if(/^(for|while)\b/.test(t)) exp = 'A loop — repeats the block below until its condition is done.';
+      else if(/^(return)\b/.test(t)) exp = 'Sends a value back to whatever called this function, and exits it.';
+      else if(/(print\(|console\.log\(|cout\s*<<|System\.out\.println)/.test(t)) exp = 'Outputs a value so you can see it — useful for checking what the program is doing.';
+      else if(/=[^=]/.test(t) && !/==|!=|<=|>=/.test(t)) exp = level==='beginner' ? 'Stores a value in a variable so it can be reused later.' : 'Assignment — binds a value to a name in the current scope.';
+      else if(/^(try|catch|except)\b/.test(t)) exp = 'Handles errors — code in this block can fail without crashing the whole program.';
+      else exp = level==='advanced' ? 'Executes as a normal statement in sequence.' : 'A regular line of code that runs as part of the program.';
+      return {code:t.slice(0,54), exp:exp};
+    });
+  }
+
+  function optimizeCode(code, lang){
+    var after = code.replace(/[ \t]+$/gm,'').replace(/\n{3,}/g,'\n\n');
+    var suggestions = [];
+    if(lang==='javascript' && /\bvar\b/.test(after)){ after = after.replace(/\bvar\b/g,'let'); suggestions.push('Replaced var with let for block-scoped, more predictable variables.'); }
+    if(/console\.log|print\(/.test(after)) suggestions.push('Consider removing or gating debug output before shipping to production.');
+    if(/for\s*\(.*for\s*\(/.test(after) || /for[\s\S]{0,80}for/.test(after)) suggestions.push('Nested loops detected — check whether a lookup map (dictionary/object) could avoid an O(n²) scan.');
+    suggestions.push('Group related variables and give them names that describe intent, not just type.');
+    suggestions.push('Extract repeated logic into a small named function to avoid duplication.');
+    return {before: code, after: after, suggestions: suggestions};
+  }
+
+  function genSchema(desc, dialect){
+    var d = (desc||'').toLowerCase();
+    var idType = dialect==='postgresql' ? 'SERIAL PRIMARY KEY' : (dialect==='sqlite' ? 'INTEGER PRIMARY KEY AUTOINCREMENT' : 'INT AUTO_INCREMENT PRIMARY KEY');
+    var vch = function(n){ return dialect==='postgresql' ? 'VARCHAR(' + n + ')' : 'VARCHAR(' + n + ')'; };
+    var ts = dialect==='sqlite' ? 'TEXT' : 'TIMESTAMP';
+    var tables, relation;
+    if(/blog|post|article/.test(d)){
+      tables = ['CREATE TABLE users (\n  id ' + idType + ',\n  name ' + vch(100) + ' NOT NULL,\n  email ' + vch(150) + ' UNIQUE NOT NULL,\n  created_at ' + ts + '\n);',
+        'CREATE TABLE posts (\n  id ' + idType + ',\n  user_id INT NOT NULL,\n  title ' + vch(200) + ' NOT NULL,\n  body TEXT,\n  created_at ' + ts + ',\n  FOREIGN KEY (user_id) REFERENCES users(id)\n);',
+        'CREATE TABLE comments (\n  id ' + idType + ',\n  post_id INT NOT NULL,\n  user_id INT NOT NULL,\n  body TEXT,\n  FOREIGN KEY (post_id) REFERENCES posts(id),\n  FOREIGN KEY (user_id) REFERENCES users(id)\n);'];
+      relation = 'Each user can write many posts (one-to-many). Each post can have many comments, and each comment belongs to one post and one user.';
+    } else if(/shop|store|product|ecommerce|e-commerce/.test(d)){
+      tables = ['CREATE TABLE users (\n  id ' + idType + ',\n  name ' + vch(100) + ',\n  email ' + vch(150) + ' UNIQUE\n);',
+        'CREATE TABLE products (\n  id ' + idType + ',\n  name ' + vch(150) + ' NOT NULL,\n  price DECIMAL(10,2) NOT NULL,\n  stock INT DEFAULT 0\n);',
+        'CREATE TABLE orders (\n  id ' + idType + ',\n  user_id INT NOT NULL,\n  total DECIMAL(10,2),\n  created_at ' + ts + ',\n  FOREIGN KEY (user_id) REFERENCES users(id)\n);',
+        'CREATE TABLE order_items (\n  id ' + idType + ',\n  order_id INT NOT NULL,\n  product_id INT NOT NULL,\n  quantity INT DEFAULT 1,\n  FOREIGN KEY (order_id) REFERENCES orders(id),\n  FOREIGN KEY (product_id) REFERENCES products(id)\n);'];
+      relation = 'A user places many orders (one-to-many). Each order links to many products through order_items (many-to-many between orders and products).';
+    } else if(/chat|message/.test(d)){
+      tables = ['CREATE TABLE users (\n  id ' + idType + ',\n  name ' + vch(100) + '\n);',
+        'CREATE TABLE conversations (\n  id ' + idType + ',\n  created_at ' + ts + '\n);',
+        'CREATE TABLE messages (\n  id ' + idType + ',\n  conversation_id INT NOT NULL,\n  user_id INT NOT NULL,\n  body TEXT,\n  sent_at ' + ts + ',\n  FOREIGN KEY (conversation_id) REFERENCES conversations(id),\n  FOREIGN KEY (user_id) REFERENCES users(id)\n);'];
+      relation = 'A conversation has many messages. Each message belongs to one conversation and one sender (user).';
+    } else {
+      tables = ['CREATE TABLE users (\n  id ' + idType + ',\n  name ' + vch(100) + ',\n  email ' + vch(150) + ' UNIQUE\n);',
+        'CREATE TABLE items (\n  id ' + idType + ',\n  user_id INT NOT NULL,\n  title ' + vch(150) + ',\n  created_at ' + ts + ',\n  FOREIGN KEY (user_id) REFERENCES users(id)\n);'];
+      relation = 'Each user can own many items (one-to-many relation) through the user_id foreign key.';
+    }
+    return {sql: tables.join('\n\n'), relation: relation};
+  }
+
+  function genApi(desc, lang){
+    var d = (desc||'').toLowerCase();
+    var entity = 'item';
+    if(/blog|post|article/.test(d)) entity='post';
+    else if(/shop|store|product/.test(d)) entity='product';
+    else if(/chat|message/.test(d)) entity='message';
+    else if(/task|todo/.test(d)) entity='task';
+    else if(/user|account/.test(d)) entity='user';
+    var Entity = entity.charAt(0).toUpperCase()+entity.slice(1);
+    var endpoints = [
+      {m:'GET', path:'/api/' + entity + 's', desc:'List all ' + entity + 's'},
+      {m:'GET', path:'/api/' + entity + 's/:id', desc:'Get a single ' + entity},
+      {m:'POST', path:'/api/' + entity + 's', desc:'Create a new ' + entity},
+      {m:'PUT', path:'/api/' + entity + 's/:id', desc:'Update an existing ' + entity},
+      {m:'DELETE', path:'/api/' + entity + 's/:id', desc:'Delete a ' + entity}
+    ];
+    var example = '{\n  "id": 1,\n  "name": "Example ' + Entity + '",\n  "createdAt": "2026-01-01T00:00:00Z"\n}';
+    var code = lang==='python'
+      ? '@app.route("/api/' + entity + 's", methods=["GET"])\ndef list_' + entity + 's():\n    return jsonify(' + entity + 's)'
+      : 'app.get("/api/' + entity + 's", (req, res) => {\n  res.json(' + entity + 's);\n});';
+    return {endpoints: endpoints, example: example, code: code, docs: 'The ' + Entity + ' API exposes standard CRUD endpoints. All responses are JSON. Authenticated routes expect a Bearer token in the Authorization header.'};
+  }
+
+  function genUI(desc){
+    var d = (desc||'').toLowerCase();
+    var html;
+    if(/login|sign in|signin/.test(d)){
+      html = '<div class="min-h-screen flex items-center justify-center bg-neutral-950">\n  <form class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 w-80 space-y-4">\n    <h2 class="text-white text-xl font-bold">Sign in</h2>\n    <input class="w-full bg-neutral-800 rounded-lg px-4 py-2 text-white" placeholder="Email">\n    <input class="w-full bg-neutral-800 rounded-lg px-4 py-2 text-white" type="password" placeholder="Password">\n    <button class="w-full bg-green-500 text-black font-semibold rounded-full py-2">Log in</button>\n  </form>\n</div>';
+    } else if(/pricing/.test(d)){
+      html = '<div class="min-h-screen bg-neutral-950 flex gap-6 items-center justify-center flex-wrap p-10">\n  <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 w-64 text-white">\n    <h3 class="font-bold text-lg">Starter</h3>\n    <p class="text-3xl font-extrabold my-3">$0</p>\n    <button class="w-full bg-green-500 text-black rounded-full py-2 font-semibold">Choose plan</button>\n  </div>\n  <div class="bg-neutral-900 border border-green-500 rounded-2xl p-6 w-64 text-white">\n    <h3 class="font-bold text-lg">Pro</h3>\n    <p class="text-3xl font-extrabold my-3">$12</p>\n    <button class="w-full bg-green-500 text-black rounded-full py-2 font-semibold">Choose plan</button>\n  </div>\n</div>';
+    } else if(/navbar|nav bar|header/.test(d)){
+      html = '<nav class="bg-neutral-950 border-b border-neutral-800 flex items-center justify-between px-8 py-4">\n  <span class="text-white font-bold">Brand</span>\n  <div class="flex gap-6 text-neutral-300 text-sm"><a>Home</a><a>Docs</a><a>Pricing</a></div>\n  <button class="bg-green-500 text-black rounded-full px-4 py-2 text-sm font-semibold">Get Started</button>\n</nav>';
+    } else {
+      html = '<div class="min-h-screen bg-neutral-950 p-10">\n  <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 max-w-sm text-white">\n    <h3 class="font-bold text-lg mb-2">' + (desc||'Card title') + '</h3>\n    <p class="text-neutral-400 text-sm mb-4">Generated layout based on your description.</p>\n    <button class="bg-green-500 text-black rounded-full px-4 py-2 text-sm font-semibold">Action</button>\n  </div>\n</div>';
+    }
+    return html;
+  }
+
+  function errorAssistant(msg){
+    var m = (msg||'').toLowerCase();
+    if(/is not defined|referenceerror/.test(m)) return {what:'JavaScript tried to use a variable or function that does not exist in the current scope.', why:'It is either misspelled, defined later in the file, or defined inside a different scope (like inside another function).', steps:['Check the spelling matches exactly.','Make sure the variable is declared before this line runs.','If it comes from another file, confirm it is imported or the script tag is loaded first.']};
+    if(/is not a function|typeerror/.test(m)) return {what:'The code tried to call something as a function, but it isn\'t one.', why:'This usually happens when a value is undefined, or when an object doesn\'t have the method you expect (often a typo, or the object hasn\'t loaded yet).', steps:['Log the value right before the call to confirm its type.','Check the exact method name and capitalization.','Make sure any async data has finished loading before you call methods on it.']};
+    if(/indentationerror/.test(m)) return {what:'Python found inconsistent spacing at the start of a line.', why:'Python uses indentation to define blocks — mixing tabs and spaces, or indenting by an unexpected amount, breaks this.', steps:['Use your editor to convert tabs to spaces consistently.','Make sure every line inside a block uses the same indentation.','Re-indent the block that raised the error, matching the lines around it.']};
+    if(/nullpointerexception/.test(m)) return {what:'Java tried to use an object reference that is null.', why:'A variable was declared but never assigned an actual object before being used.', steps:['Trace back to where the variable should have been initialized.','Add a null check before using it.','If it comes from a method call, confirm that call can\'t return null unexpectedly.']};
+    if(/syntaxerror/.test(m)) return {what:'The code doesn\'t follow the language\'s grammar rules at the point mentioned.', why:'Often a missing bracket, quote, comma, or colon near the reported line/column.', steps:['Look one line above the reported location first — the real issue is often just before it.','Count brackets and quotes around that area.','Use your editor\'s bracket-matching to spot the mismatch.']};
+    if(/404/.test(m)) return {what:'The server could not find the resource at the requested URL.', why:'The path is wrong, the resource was moved/deleted, or the route isn\'t registered on the server.', steps:['Double-check the URL for typos.','Confirm the route exists in your server code.','Check that the server is actually running the version of the code you expect.']};
+    if(/cors/.test(m)) return {what:'The browser blocked a cross-origin request for security reasons.', why:'The server didn\'t send back the right Access-Control-Allow-Origin header for the site making the request.', steps:['Add CORS headers on the server for the origin you\'re calling from.','During development, a CORS proxy or same-origin setup can help.','Confirm the request method (GET/POST) is explicitly allowed by the server.']};
+    if(/cannot find module|modulenotfounderror/.test(m)) return {what:'A required package or file couldn\'t be located.', why:'It isn\'t installed yet, or the import path is wrong.', steps:['Run the installer for your language (npm install / pip install) for that package.','Check the import path matches the actual file location and casing.','Confirm you\'re running the command from the project\'s root folder.']};
+    return {what:'This error message doesn\'t match a common pattern I recognize yet.', why:'It may be specific to a library or framework you\'re using.', steps:['Search the exact error text together with your framework\'s name.','Check the line number it points to and read the code just above it.','Add a print/console.log just before that line to inspect the values involved.']};
+  }
+
+  function planProject(idea){
+    var d = (idea||'your project').trim();
+    var isAI = /ai|chatbot|assistant|machine learning|ml/i.test(d);
+    var isShop = /shop|store|ecommerce|e-commerce/i.test(d);
+    var stack = isAI ? ['Python','FastAPI','Postgres','AI API'] : (isShop ? ['React','Node.js','Postgres','Stripe'] : ['HTML/CSS/JS','Node.js','SQLite']);
+    var features = ['User accounts', isAI ? 'AI-powered responses' : (isShop ? 'Shopping cart & checkout' : 'Core content pages'), 'Responsive design', 'Basic search'];
+    var phases = [
+      {name:'Planning', tasks:['Write a one-paragraph spec for "' + d + '"', 'List the 3 must-have features for v1', 'Sketch the main screens on paper']},
+      {name:'Design', tasks:['Design the database schema', 'Design the main layout and navigation', 'Choose a color palette and type scale']},
+      {name:'Development', tasks:['Set up the project and folder structure', 'Build the core ' + (isShop?'product/checkout':'content') + ' flow', 'Connect the database', isAI ? 'Wire up the AI API for the assistant feature' : 'Add the remaining features from your list']},
+      {name:'Testing', tasks:['Test the main user flow end to end', 'Fix bugs found during testing', 'Check the site on mobile']},
+      {name:'Deployment', tasks:['Deploy to a hosting provider', 'Set up a custom domain (optional)', 'Announce it and gather feedback']}
+    ];
+    return {phases: phases, features: features, stack: stack};
+  }
+
+  function genDocs(input){
+    var name = (input||'My Project').trim() || 'My Project';
+    return '# ' + name + '\n\n## Overview\n' + name + ' is a project generated with INNOVA. This README was created automatically — edit it to match your actual setup.\n\n## Installation\n```\ngit clone <your-repo-url>\ncd ' + name.toLowerCase().replace(/\s+/g,'-') + '\nnpm install\n```\n\n## Usage\n```\nnpm start\n```\nThen open http://localhost:3000 in your browser.\n\n## Features\n- Core functionality described in the project brief\n- Responsive, accessible interface\n- Ready to extend with new modules\n\n## API\nDocument your endpoints here once they are finalized (see the AI API Generator tool for a starting point).\n\n## Contributing\nPull requests are welcome. Please open an issue first for major changes.\n\n## License\nMIT';
+  }
+
+  /* ================= AI TOOLS: registry + modal ================= */
+  var ICON = {
+    code:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 9l-4 4 4 4M16 9l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    layout:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.6"/></svg>',
+    folder:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    bug:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="8" height="10" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M8 11H4M20 11h-4M8 15H5M19 15h-3M12 8V5M9 5l1.5 2M15 5l-1.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    book:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5a2 2 0 012-2h6v18H6a2 2 0 01-2-2V5zM20 5a2 2 0 00-2-2h-6v18h6a2 2 0 002-2V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    gauge:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 15a8 8 0 1116 0" stroke="currentColor" stroke-width="1.6"/><path d="M12 15l4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    db:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="8" ry="3" stroke="currentColor" stroke-width="1.6"/><path d="M4 6v12c0 1.6 3.6 3 8 3s8-1.4 8-3V6" stroke="currentColor" stroke-width="1.6"/><path d="M4 12c0 1.6 3.6 3 8 3s8-1.4 8-3" stroke="currentColor" stroke-width="1.6"/></svg>',
+    plug:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 3v6M15 3v6M6 9h12v3a6 6 0 01-12 0V9zM12 18v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    layers:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 5-9 5-9-5 9-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 13l9 5 9-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    alert:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3L2 21h20L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    list:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    filetext:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6V3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    chat:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H8l-4 4V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+  };
+  var toolsList = [
+    {id:'codegen', title:'AI Code Generator', desc:'Describe what you need, pick a language, get a working starter snippet with copy and download.', icon: ICON.code},
+    {id:'webbuilder', title:'AI Website Builder', desc:'Describe a website idea and get HTML, CSS and JS with a live preview.', icon: ICON.layout},
+    {id:'projectgen', title:'AI Project Generator', desc:'Turn a description into a full project structure you can explore, edit and download.', icon: ICON.folder},
+    {id:'debugger', title:'AI Debugger', desc:'Paste broken code and get the likely issue, why it happens, and a fixed version.', icon: ICON.bug},
+    {id:'explainer', title:'AI Code Explainer', desc:'Paste any code and get a step-by-step explanation at your chosen level.', icon: ICON.book},
+    {id:'optimizer', title:'AI Code Optimizer', desc:'See a cleaned-up version of your code with a before/after comparison.', icon: ICON.gauge},
+    {id:'database', title:'AI Database Assistant', desc:'Describe your project and get a schema, SQL, and an explanation of the relations.', icon: ICON.db},
+    {id:'apigen', title:'AI API Generator', desc:'Generate REST endpoints, example requests and responses, and documentation.', icon: ICON.plug},
+    {id:'uigen', title:'AI UI Generator', desc:'Describe an interface and get a ready layout with a live preview.', icon: ICON.layers},
+    {id:'erroras', title:'AI Error Assistant', desc:'Paste an error message and get what happened, why, and how to fix it.', icon: ICON.alert},
+    {id:'planner', title:'AI Project Planner', desc:'Turn an idea into phases, features, a tech stack, and an ordered task list.', icon: ICON.list},
+    {id:'docgen', title:'AI Documentation Generator', desc:'Generate a clean README with setup, usage and feature sections.', icon: ICON.filetext},
+    {id:'chatdev', title:'AI Chat Assistant for Developers', desc:'A coding-only chat that explains its answers, not just gives them.', icon: ICON.chat}
+  ];
+
+  function renderTools(){
+    var grid = document.getElementById('toolsGrid');
+    grid.innerHTML = '';
+    toolsList.forEach(function(t){
+      grid.appendChild(el('<div class="card tool-card"><div class="ti">'+t.icon+'</div><h4 class="h3">'+t.title+'</h4><p>'+t.desc+'</p><button class="btn btn-outline btn-block btn-sm" data-tool="'+t.id+'">Open tool</button></div>'));
+    });
+    grid.addEventListener('click', function(e){
+      var b = e.target.closest('[data-tool]'); if(!b) return;
+      openTool(b.dataset.tool);
+    });
+  }
+
+  var toolOverlay = document.getElementById('toolOverlay');
+  function openTool(id){
+    var tool = toolsList.filter(function(t){return t.id===id;})[0];
+    document.getElementById('toolModalTitle').textContent = tool ? tool.title : 'AI Tool';
+    var body = document.getElementById('toolModalBody');
+    toolRenderers[id](body);
+    toolOverlay.classList.add('open');
+  }
+  function closeTool(){ toolOverlay.classList.remove('open'); }
+  document.getElementById('toolModalClose').addEventListener('click', closeTool);
+  toolOverlay.addEventListener('click', function(e){ if(e.target===toolOverlay) closeTool(); });
+
+  var toolRenderers = {
+    codegen: function(body){
+      body.innerHTML = '<div class="field-row"><div style="flex:2;"><label>Describe what you need</label><input type="text" id="cgDesc" placeholder="e.g. a to-do list app"></div>'+
+        '<div><label>Language</label><select id="cgLang"><option value="javascript">JavaScript</option><option value="python">Python</option><option value="java">Java</option><option value="cpp">C++</option><option value="php">PHP</option><option value="html">HTML/CSS</option></select></div>'+
+        '<div><label>Framework</label><select id="cgFramework"><option value="none">None</option><option value="react">React</option><option value="express">Express</option><option value="flask">Flask</option></select></div></div>'+
+        '<button class="btn btn-solid" id="cgGenerate">Generate Code</button>'+
+        '<div style="margin-top:18px;"><div class="code-toolbar"><button class="btn btn-ghost btn-sm" id="cgCopy">Copy Code</button><button class="btn btn-ghost btn-sm" id="cgDownload">Download Code</button></div>'+
+        '<div class="code-view" id="cgOutput">// Your generated code will appear here.</div></div>';
+      var last = '';
+      body.querySelector('#cgGenerate').addEventListener('click', function(){
+        var desc = body.querySelector('#cgDesc').value, lang = body.querySelector('#cgLang').value, fw = body.querySelector('#cgFramework').value;
+        last = genCode(desc, lang, fw);
+        body.querySelector('#cgOutput').innerHTML = highlightCode(last, lang);
+        pushAiLog('AI Code Generator', desc);
+      });
+      body.querySelector('#cgCopy').addEventListener('click', function(e){ copyText(last, e.target); });
+      body.querySelector('#cgDownload').addEventListener('click', function(){ downloadText('generated.' + extMap[body.querySelector('#cgLang').value], last); });
+    },
+    webbuilder: function(body){
+      body.innerHTML = '<label>Describe your website idea</label><textarea class="ta-full" id="wbIdea" placeholder="e.g. an educational website for programming"></textarea>'+
+        '<button class="btn btn-solid" style="margin-top:12px;" id="wbGenerate">Generate Website</button>'+
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;">'+
+        '<div><div class="code-toolbar"><button class="btn btn-ghost btn-sm" id="wbDlHtml">index.html</button><button class="btn btn-ghost btn-sm" id="wbDlCss">style.css</button><button class="btn btn-ghost btn-sm" id="wbDlJs">script.js</button></div><div class="code-view" id="wbCode" style="max-height:260px;overflow-y:auto;">// Generated code will appear here.</div></div>'+
+        '<div><label style="display:block;margin-bottom:8px;color:var(--text-faint);font-size:0.8rem;">Live Preview</label><iframe id="wbPreview" style="width:100%;height:260px;border:1px solid var(--line-soft);border-radius:10px;background:#fff;"></iframe></div></div>';
+      var site = {html:'',css:'',js:''};
+      body.querySelector('#wbGenerate').addEventListener('click', function(){
+        var idea = body.querySelector('#wbIdea').value;
+        site = genWebsite(idea);
+        body.querySelector('#wbCode').innerHTML = highlightCode('<!-- index.html -->\n'+site.html+'\n\n/* style.css */\n'+site.css+'\n\n// script.js\n'+site.js, 'html');
+        body.querySelector('#wbPreview').srcdoc = '<style>'+site.css+'</style>'+site.html+'<script>'+site.js+'<\/script>';
+        pushAiLog('AI Website Builder', idea);
+      });
+      body.querySelector('#wbDlHtml').addEventListener('click', function(){ downloadText('index.html', site.html); });
+      body.querySelector('#wbDlCss').addEventListener('click', function(){ downloadText('style.css', site.css); });
+      body.querySelector('#wbDlJs').addEventListener('click', function(){ downloadText('script.js', site.js); });
+    },
+    projectgen: function(body){
+      body.innerHTML = '<div class="field-row"><div><label>Project Type</label><select id="pgType"><option value="web">Web App</option><option value="api">REST API</option><option value="mobile">Mobile App</option><option value="cli">CLI Tool</option></select></div>'+
+        '<div><label>Database</label><select id="pgDb"><option value="none">None</option><option value="postgresql">PostgreSQL</option><option value="mysql">MySQL</option><option value="sqlite">SQLite</option></select></div></div>'+
+        '<div class="check-row">'+
+        '<label class="check-pill"><input type="checkbox" value="Auth">Authentication</label>'+
+        '<label class="check-pill"><input type="checkbox" value="Search">Search</label>'+
+        '<label class="check-pill"><input type="checkbox" value="Payments">Payments</label>'+
+        '<label class="check-pill"><input type="checkbox" value="Notifications">Notifications</label></div>'+
+        '<button class="btn btn-solid" id="pgGenerate">Generate Project</button>'+
+        '<div style="display:grid;grid-template-columns:180px 1fr;gap:16px;margin-top:18px;">'+
+        '<div><h5 style="font-size:0.76rem;color:var(--text-faint);margin-bottom:8px;">FILES</h5><div id="pgTree"></div></div>'+
+        '<div><div class="code-toolbar"><button class="btn btn-ghost btn-sm" id="pgDownload">Download Project</button><button class="btn btn-solid btn-sm" id="pgToWorkspace">Open in Workspace</button></div><div class="code-view" id="pgFileView" style="max-height:280px;overflow-y:auto;">// Select a file to view it.</div></div></div>';
+      var files = null, activeFile = null;
+      function showTree(){
+        var tree = body.querySelector('#pgTree');
+        tree.innerHTML = '';
+        Object.keys(files).forEach(function(fn){
+          var node = el('<div class="file-tree-node'+(fn===activeFile?' active':'')+'" data-fn="'+fn+'">'+fn+'</div>');
+          tree.appendChild(node);
+        });
+      }
+      body.querySelector('#pgTree').addEventListener('click', function(e){
+        var node = e.target.closest('.file-tree-node'); if(!node || !files) return;
+        activeFile = node.dataset.fn;
+        showTree();
+        body.querySelector('#pgFileView').innerHTML = highlightCode(files[activeFile], 'javascript');
+      });
+      body.querySelector('#pgGenerate').addEventListener('click', function(){
+        var type = body.querySelector('#pgType').value;
+        files = projectTemplates[type]();
+        var feats = Array.prototype.slice.call(body.querySelectorAll('.check-row input:checked')).map(function(c){return c.value;});
+        if(feats.length){ files['FEATURES.md'] = '# Planned features\n\n' + feats.map(function(f){return '- ' + f;}).join('\n'); }
+        activeFile = Object.keys(files)[0];
+        showTree();
+        body.querySelector('#pgFileView').innerHTML = highlightCode(files[activeFile], 'javascript');
+        pushAiLog('AI Project Generator', type + ' project');
+      });
+      body.querySelector('#pgDownload').addEventListener('click', function(){
+        if(!files) return;
+        var bundle = Object.keys(files).map(function(fn){ return '===== ' + fn + ' =====\n' + files[fn]; }).join('\n\n');
+        downloadText('project-bundle.txt', bundle);
+      });
+      body.querySelector('#pgToWorkspace').addEventListener('click', function(){
+        if(!files) return;
+        var projects = loadProjects();
+        var proj = {id:'p'+Date.now(), name:'Generated Project', desc:'Created from AI Project Generator', visibility:'private', files: Object.assign({}, files)};
+        projects.unshift(proj);
+        saveProjects(projects);
+        currentProjectId = proj.id;
+        closeTool();
+        document.getElementById('workspace').scrollIntoView({behavior:'smooth'});
+        renderProjectSelect(); loadCurrentProject();
+      });
+    },
+    debugger: function(body){
+      body.innerHTML = '<div class="field-row"><div style="flex:2;"></div><div><label>Language</label><select id="dbgLang"><option value="javascript">JavaScript</option><option value="python">Python</option><option value="java">Java</option><option value="cpp">C++</option></select></div></div>'+
+        '<label>Paste your code</label><textarea class="ta-code" id="dbgCode" placeholder="Paste the code that has a bug…"></textarea>'+
+        '<button class="btn btn-solid" style="margin-top:12px;" id="dbgRun">Find the Bug</button>'+
+        '<div id="dbgOut" style="margin-top:18px;display:none;"><h4 class="h3" id="dbgIssue" style="font-size:1rem;"></h4><p style="color:var(--text-lo);font-size:0.88rem;margin:8px 0;" id="dbgWhy"></p>'+
+        '<p style="color:var(--text-lo);font-size:0.88rem;margin:0 0 14px;"><strong style="color:var(--green-bright);">Suggested fix:</strong> <span id="dbgFix"></span></p>'+
+        '<div class="diff-grid"><div class="diff-col"><h5>Before</h5><div class="code-view" id="dbgBefore"></div></div><div class="diff-col"><h5>After</h5><div class="code-view" id="dbgAfter"></div></div></div></div>';
+      body.querySelector('#dbgRun').addEventListener('click', function(){
+        var code = body.querySelector('#dbgCode').value, lang = body.querySelector('#dbgLang').value;
+        if(!code.trim()) return;
+        var r = debugCode(code, lang);
+        body.querySelector('#dbgOut').style.display = 'block';
+        body.querySelector('#dbgIssue').textContent = r.issue;
+        body.querySelector('#dbgWhy').textContent = r.why;
+        body.querySelector('#dbgFix').textContent = r.fix;
+        body.querySelector('#dbgBefore').innerHTML = highlightCode(code, lang);
+        body.querySelector('#dbgAfter').innerHTML = highlightCode(r.fixed, lang);
+        pushAiLog('AI Debugger', code.split('\n')[0]);
+      });
+    },
+    explainer: function(body){
+      body.innerHTML = '<div class="field-row"><div style="flex:2;"></div><div><label>Level</label><select id="exLevel"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div></div>'+
+        '<label>Paste code to explain</label><textarea class="ta-code" id="exCode" placeholder="Paste any code…"></textarea>'+
+        '<button class="btn btn-solid" style="margin-top:12px;" id="exRun">Explain Code</button>'+
+        '<div id="exOut" style="margin-top:16px;"></div>';
+      body.querySelector('#exRun').addEventListener('click', function(){
+        var code = body.querySelector('#exCode').value, level = body.querySelector('#exLevel').value;
+        if(!code.trim()) return;
+        var lines = explainCodeLines(code, level);
+        body.querySelector('#exOut').innerHTML = lines.map(function(l){ return '<div class="explain-line"><span class="el-code">'+escapeHtml(l.code)+'</span><span>'+l.exp+'</span></div>'; }).join('');
+        pushAiLog('AI Code Explainer', code.split('\n')[0]);
+      });
+    },
+    optimizer: function(body){
+      body.innerHTML = '<div class="field-row"><div style="flex:2;"></div><div><label>Language</label><select id="optLang"><option value="javascript">JavaScript</option><option value="python">Python</option></select></div></div>'+
+        '<label>Paste code to optimize</label><textarea class="ta-code" id="optCode" placeholder="Paste your code…"></textarea>'+
+        '<button class="btn btn-solid" style="margin-top:12px;" id="optRun">Optimize Code</button>'+
+        '<div id="optOut" style="margin-top:18px;display:none;"><div class="diff-grid"><div class="diff-col"><h5>Before</h5><div class="code-view" id="optBefore"></div></div><div class="diff-col"><h5>After</h5><div class="code-view" id="optAfter"></div></div></div>'+
+        '<h5 style="margin:16px 0 8px;font-size:0.85rem;color:var(--text-hi);">Suggestions</h5><ul class="suggestion-list" id="optSuggestions"></ul></div>';
+      body.querySelector('#optRun').addEventListener('click', function(){
+        var code = body.querySelector('#optCode').value, lang = body.querySelector('#optLang').value;
+        if(!code.trim()) return;
+        var r = optimizeCode(code, lang);
+        body.querySelector('#optOut').style.display = 'block';
+        body.querySelector('#optBefore').innerHTML = highlightCode(r.before, lang);
+        body.querySelector('#optAfter').innerHTML = highlightCode(r.after, lang);
+        body.querySelector('#optSuggestions').innerHTML = r.suggestions.map(function(s){return '<li>'+s+'</li>';}).join('');
+        pushAiLog('AI Code Optimizer', code.split('\n')[0]);
+      });
+    },
+    database: function(body){
+      body.innerHTML = '<div class="field-row"><div style="flex:2;"><label>Describe your project</label><input type="text" id="dbDesc" placeholder="e.g. an online shop"></div>'+
+        '<div><label>Dialect</label><select id="dbDialect"><option value="postgresql">PostgreSQL</option><option value="mysql">MySQL</option><option value="sqlite">SQLite</option></select></div></div>'+
+        '<button class="btn btn-solid" id="dbRun">Generate Schema</button>'+
+        '<div id="dbOut" style="margin-top:18px;display:none;"><div class="code-toolbar"><button class="btn btn-ghost btn-sm" id="dbCopy">Copy Code</button><button class="btn btn-ghost btn-sm" id="dbDownload">Download Code</button></div>'+
+        '<div class="code-view" id="dbOutput" style="max-height:280px;overflow-y:auto;"></div><p style="color:var(--text-lo);font-size:0.86rem;margin-top:12px;"><strong style="color:var(--green-bright);">Relations:</strong> <span id="dbRelation"></span></p></div>';
+      var lastSql = '';
+      body.querySelector('#dbRun').addEventListener('click', function(){
+        var desc = body.querySelector('#dbDesc').value, dialect = body.querySelector('#dbDialect').value;
+        var r = genSchema(desc, dialect);
+        lastSql = r.sql;
+        body.querySelector('#dbOut').style.display = 'block';
+        body.querySelector('#dbOutput').innerHTML = highlightCode(r.sql, 'html');
+        body.querySelector('#dbRelation').textContent = r.relation;
+        pushAiLog('AI Database Assistant', desc);
+      });
+      body.querySelector('#dbCopy').addEventListener('click', function(e){ copyText(lastSql, e.target); });
+      body.querySelector('#dbDownload').addEventListener('click', function(){ downloadText('schema.sql', lastSql); });
+    },
+    apigen: function(body){
+      body.innerHTML = '<div class="field-row"><div style="flex:2;"><label>Describe your project</label><input type="text" id="apiDesc" placeholder="e.g. a task manager"></div>'+
+        '<div><label>Language</label><select id="apiLang"><option value="node">Node.js</option><option value="python">Python</option></select></div></div>'+
+        '<button class="btn btn-solid" id="apiRun">Generate API</button>'+
+        '<div id="apiOut" style="margin-top:18px;display:none;"><div id="apiEndpoints"></div>'+
+        '<h5 style="margin:16px 0 8px;font-size:0.85rem;">Example response</h5><div class="code-view" id="apiExample"></div>'+
+        '<h5 style="margin:16px 0 8px;font-size:0.85rem;">Sample handler</h5><div class="code-view" id="apiCode"></div>'+
+        '<p style="color:var(--text-lo);font-size:0.86rem;margin-top:12px;" id="apiDocs"></p></div>';
+      body.querySelector('#apiRun').addEventListener('click', function(){
+        var desc = body.querySelector('#apiDesc').value, lang = body.querySelector('#apiLang').value;
+        var r = genApi(desc, lang);
+        body.querySelector('#apiOut').style.display = 'block';
+        body.querySelector('#apiEndpoints').innerHTML = r.endpoints.map(function(e){
+          return '<div class="endpoint-row"><span class="endpoint-method m-'+e.m.toLowerCase()+'">'+e.m+'</span>'+e.path+' <span style="color:var(--text-faint);">— '+e.desc+'</span></div>';
+        }).join('');
+        body.querySelector('#apiExample').innerHTML = highlightCode(r.example, 'javascript');
+        body.querySelector('#apiCode').innerHTML = highlightCode(r.code, lang==='python'?'python':'javascript');
+        body.querySelector('#apiDocs').textContent = r.docs;
+        pushAiLog('AI API Generator', desc);
+      });
+    },
+    uigen: function(body){
+      body.innerHTML = '<label>Describe the interface you want</label><textarea class="ta-full" id="uiDesc" placeholder="e.g. a login form, a pricing section, a navbar…"></textarea>'+
+        '<button class="btn btn-solid" style="margin-top:12px;" id="uiRun">Generate UI</button>'+
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;">'+
+        '<div><div class="code-toolbar"><button class="btn btn-ghost btn-sm" id="uiCopy">Copy Code</button></div><div class="code-view" id="uiCode" style="max-height:280px;overflow-y:auto;"></div></div>'+
+        '<div><label style="display:block;margin-bottom:8px;color:var(--text-faint);font-size:0.8rem;">Live Preview</label><iframe id="uiPreview" style="width:100%;height:280px;border:1px solid var(--line-soft);border-radius:10px;background:#0B0F0D;"></iframe></div></div>';
+      var lastHtml = '';
+      body.querySelector('#uiRun').addEventListener('click', function(){
+        var desc = body.querySelector('#uiDesc').value;
+        lastHtml = genUI(desc);
+        body.querySelector('#uiCode').innerHTML = highlightCode(lastHtml, 'html');
+        body.querySelector('#uiPreview').srcdoc = '<script src="https://cdn.tailwindcss.com"><\/script><body style="margin:0;">'+lastHtml+'</body>';
+        pushAiLog('AI UI Generator', desc);
+      });
+      body.querySelector('#uiCopy').addEventListener('click', function(e){ copyText(lastHtml, e.target); });
+    },
+    erroras: function(body){
+      body.innerHTML = '<label>Paste the error message</label><textarea class="ta-code" id="errMsg" placeholder="e.g. Uncaught TypeError: x.map is not a function"></textarea>'+
+        '<button class="btn btn-solid" style="margin-top:12px;" id="errRun">Diagnose</button>'+
+        '<div id="errOut" style="margin-top:18px;display:none;">'+
+        '<p style="margin-bottom:10px;"><strong style="color:var(--green-bright);">What happened?</strong><br><span id="errWhat" style="color:var(--text-lo);font-size:0.88rem;"></span></p>'+
+        '<p style="margin-bottom:10px;"><strong style="color:var(--green-bright);">Why did it happen?</strong><br><span id="errWhy" style="color:var(--text-lo);font-size:0.88rem;"></span></p>'+
+        '<p style="margin-bottom:6px;"><strong style="color:var(--green-bright);">How to fix it:</strong></p><ol id="errSteps" style="color:var(--text-lo);font-size:0.88rem;padding-left:20px;"></ol></div>';
+      body.querySelector('#errRun').addEventListener('click', function(){
+        var msg = body.querySelector('#errMsg').value;
+        if(!msg.trim()) return;
+        var r = errorAssistant(msg);
+        body.querySelector('#errOut').style.display = 'block';
+        body.querySelector('#errWhat').textContent = r.what;
+        body.querySelector('#errWhy').textContent = r.why;
+        body.querySelector('#errSteps').innerHTML = r.steps.map(function(s){return '<li style="margin-bottom:6px;">'+s+'</li>';}).join('');
+        pushAiLog('AI Error Assistant', msg);
+      });
+    },
+    planner: function(body){
+      body.innerHTML = '<label>Describe your project idea</label><textarea class="ta-full" id="planIdea" placeholder="e.g. an AI chatbot that helps students study"></textarea>'+
+        '<button class="btn btn-solid" style="margin-top:12px;" id="planRun">Create Plan</button>'+
+        '<div id="planOut" style="margin-top:18px;"></div>';
+      body.querySelector('#planRun').addEventListener('click', function(){
+        var idea = body.querySelector('#planIdea').value;
+        if(!idea.trim()) return;
+        var r = planProject(idea);
+        var html = '<div style="margin-bottom:14px;"><strong style="font-size:0.85rem;color:var(--text-hi);">Suggested stack:</strong> ' + r.stack.map(function(s){return '<span class="chip">'+s+'</span>';}).join(' ') + '</div>';
+        html += '<div style="margin-bottom:18px;"><strong style="font-size:0.85rem;color:var(--text-hi);">Core features:</strong><ul style="margin:8px 0 0;padding-left:20px;color:var(--text-lo);font-size:0.86rem;">' + r.features.map(function(f){return '<li>'+f+'</li>';}).join('') + '</ul></div>';
+        html += r.phases.map(function(p,i){
+          return '<div class="plan-phase"><h5>'+(i+1)+'. '+p.name+'</h5><ul>'+p.tasks.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+        }).join('');
+        body.querySelector('#planOut').innerHTML = html;
+        pushAiLog('AI Project Planner', idea);
+      });
+    },
+    docgen: function(body){
+      body.innerHTML = '<label>Project name (or paste a short description)</label><input type="text" id="docName" placeholder="e.g. TaskFlow">'+
+        '<button class="btn btn-solid" style="margin-top:12px;" id="docRun">Generate README</button>'+
+        '<div style="margin-top:18px;"><div class="code-toolbar"><button class="btn btn-ghost btn-sm" id="docCopy">Copy Code</button><button class="btn btn-ghost btn-sm" id="docDownload">Download Code</button></div>'+
+        '<div class="code-view" id="docOutput" style="max-height:320px;overflow-y:auto;white-space:pre-wrap;">// Your README will appear here.</div></div>';
+      var last = '';
+      body.querySelector('#docRun').addEventListener('click', function(){
+        var name = body.querySelector('#docName').value;
+        last = genDocs(name);
+        body.querySelector('#docOutput').textContent = last;
+        pushAiLog('AI Documentation Generator', name);
+      });
+      body.querySelector('#docCopy').addEventListener('click', function(e){ copyText(last, e.target); });
+      body.querySelector('#docDownload').addEventListener('click', function(){ downloadText('README.md', last); });
+    },
+    chatdev: function(body){
+      body.innerHTML = '<div class="assist-body" id="devChatBody" style="max-height:320px;min-height:200px;border:1px solid var(--line-soft);border-radius:10px;margin-bottom:12px;"></div>'+
+        '<div class="assist-quick" id="devChatQuick" style="border-top:none;padding:0 0 10px;">'+
+        '<button data-dq="explain">Explain a concept</button><button data-dq="bug">Review my code</button><button data-dq="css">CSS layout help</button><button data-dq="api">API design help</button></div>'+
+        '<form id="devChatForm" style="display:flex;gap:8px;"><input type="text" id="devChatInput" class="ta-full" style="min-height:auto;padding:10px 14px;" placeholder="Ask a programming question…"><button class="btn btn-solid btn-sm" type="submit">Send</button></form>';
+      var log = body.querySelector('#devChatBody');
+      function push(text, mine){ log.appendChild(el('<div class="msg '+(mine?'user':'bot')+'">'+text+'</div>')); log.scrollTop = log.scrollHeight; }
+      var proj = getCurrentProject();
+      push(proj ? ('I can see you\'re working on <strong>' + currentFile + '</strong> in <strong>' + proj.name + '</strong>. Ask me anything about your code, an error, or a concept — I only cover programming topics.') : 'Ask me anything about code, errors, or programming concepts — I only cover programming topics.', false);
+      function reply(text){
+        var m = text.toLowerCase();
+        if(/error|bug|exception|crash/.test(m)) return 'Share the exact error text and the line it points to if you can — I\'ll walk through why it happens and what to change, not just the fix.';
+        if(/css|layout|flex|grid|center/.test(m)) return 'For layout issues, Flexbox handles one direction well (row or column) and Grid handles two at once. What are you trying to line up?';
+        if(/api|endpoint|rest/.test(m)) return 'A clean REST design usually maps one URL per resource (like /posts) and uses GET/POST/PUT/DELETE for the actions on it. What resource are you modeling?';
+        if(/recursion|loop|algorithm/.test(m)) return 'Think of it in three parts: what makes the smallest case trivial (base case), what shrinks the problem each time, and how results combine back up.';
+        if(/python|javascript|java|c\+\+|php/i.test(text)) return 'Happy to help with that language — paste the specific snippet you\'re stuck on and I\'ll reason through it with you.';
+        return 'Good question — for anything code-related, the more specific you can be (the actual snippet, or the exact error), the better and more concrete my explanation can be.';
+      }
+      body.querySelector('#devChatQuick').addEventListener('click', function(e){
+        var b = e.target.closest('button'); if(!b) return;
+        var qs = {explain:'Can you explain a tricky concept for me?', bug:'Can you review my code for issues?', css:'I need help centering something with CSS.', api:'How should I design a REST API for my project?'};
+        push(qs[b.dataset.dq], true);
+        setTimeout(function(){ push(reply(qs[b.dataset.dq]), false); pushAiLog('AI Chat Assistant', qs[b.dataset.dq]); }, 400);
+      });
+      body.querySelector('#devChatForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        var input = body.querySelector('#devChatInput');
+        var val = input.value.trim(); if(!val) return;
+        push(val, true); input.value='';
+        setTimeout(function(){ push(reply(val), false); pushAiLog('AI Chat Assistant', val); }, 400);
+      });
+    }
+  };
+
+  /* ================= WORKSPACE (mini IDE) ================= */
+  function loadProjects(){ return loadJSON('innova_projects', null); }
+  function saveProjects(list){ saveJSON('innova_projects', list); }
+  var currentProjectId = null, currentFile = null;
+
+  function seedProjectsIfEmpty(){
+    var projects = loadProjects();
+    if(!projects){
+      projects = [{
+        id:'p_default', name:'My First Website', desc:'A starter site to explore the workspace.', visibility:'private',
+        files:{
+          'index.html':'<!DOCTYPE html>\n<html>\n<head>\n<meta charset="UTF-8">\n<title>My Site</title>\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n<h1>Hello, world!</h1>\n<button onclick="sayHi()">Click me</button>\n<script src="script.js"><\/script>\n</body>\n</html>',
+          'style.css':'body{font-family:sans-serif;background:#0B0F0D;color:#eee;text-align:center;padding:60px;}\nbutton{background:#22C55E;border:none;padding:10px 18px;border-radius:8px;color:#062411;font-weight:700;cursor:pointer;}',
+          'script.js':'function sayHi(){\n  alert("Hello from your new site!");\n}'
+        }
+      }];
+      saveProjects(projects);
+    }
+    return projects;
+  }
+  function getCurrentProject(){
+    var projects = loadProjects() || [];
+    return projects.filter(function(p){ return p.id === currentProjectId; })[0] || projects[0];
+  }
+  function renderProjectSelect(){
+    var projects = loadProjects() || [];
+    var sel = document.getElementById('wsProjectSelect');
+    sel.innerHTML = projects.map(function(p){ return '<option value="'+p.id+'">'+p.name+'</option>'; }).join('');
+    if(!currentProjectId && projects.length) currentProjectId = projects[0].id;
+    sel.value = currentProjectId;
+  }
+  function renderFileTree(){
+    var proj = getCurrentProject(); if(!proj) return;
+    var tree = document.getElementById('wsFileTree');
+    tree.innerHTML = Object.keys(proj.files).map(function(fn){
+      return '<div class="file-tree-node'+(fn===currentFile?' active':'')+'" data-fn="'+fn+'">'+fn+'</div>';
+    }).join('');
+  }
+  function openWsFile(fn){
+    var proj = getCurrentProject(); if(!proj || !(fn in proj.files)) return;
+    currentFile = fn;
+    document.getElementById('wsCurrentFile').textContent = fn;
+    document.getElementById('wsEditorArea').value = proj.files[fn];
+    renderFileTree();
+    pushRecentFile(proj.name, fn);
+  }
+  function refreshPreview(){
+    var proj = getCurrentProject(); if(!proj) return;
+    var frame = document.getElementById('wsPreviewFrame');
+    var htmlFile = Object.keys(proj.files).filter(function(f){return /\.html$/i.test(f);})[0];
+    if(!htmlFile){ frame.srcdoc = '<body style="font-family:sans-serif;background:#0B0F0D;color:#9FB3A8;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">Live preview is available for projects with an HTML file.</body>'; return; }
+    var htmlContent = proj.files[htmlFile];
+    var cssFile = Object.keys(proj.files).filter(function(f){return /\.css$/i.test(f);})[0];
+    var jsFile = Object.keys(proj.files).filter(function(f){return /\.js$/i.test(f);})[0];
+    var srcdoc = htmlContent;
+    if(cssFile) srcdoc = srcdoc.replace(/<link[^>]*rel=["']stylesheet["'][^>]*>/i, '<style>'+proj.files[cssFile]+'</style>');
+    if(jsFile) srcdoc = srcdoc.replace(/<script[^>]*src=["'][^"']*["'][^>]*><\/script>/i, '<script>'+proj.files[jsFile]+'<\/script>');
+    frame.srcdoc = srcdoc;
+  }
+  function termLine(text){
+    var t = document.getElementById('wsTermLog');
+    t.appendChild(el('<div class="ws-term-line">'+escapeHtml(text)+'</div>'));
+    t.scrollTop = t.scrollHeight;
+  }
+  function termRespond(cmd){
+    var proj = getCurrentProject();
+    var c = cmd.trim();
+    if(/^clear$/i.test(c)){ document.getElementById('wsTermLog').innerHTML=''; return null; }
+    if(/^npm install/i.test(c)) return 'added 42 packages in 1.2s';
+    if(/^npm (start|run dev)/i.test(c)) return 'Server running at http://localhost:3000 (demo)';
+    if(/^git init/i.test(c)) return 'Initialized empty Git repository (demo)';
+    if(/^ls$/i.test(c)) return proj ? Object.keys(proj.files).join('  ') : '';
+    if(/^cat (.+)/i.test(c)){
+      var fn = c.match(/^cat (.+)/i)[1].trim();
+      return (proj && proj.files[fn]) ? proj.files[fn] : (fn + ': No such file');
+    }
+    if(/^python /i.test(c) || /^node /i.test(c)){
+      var target = c.split(' ')[1];
+      var content = proj && proj.files[target];
+      if(content){
+        var m = content.match(/(print|console\.log)\(([^)]*)\)/);
+        if(m){
+          var inner = m[2].match(/"([^"]*)"|'([^']*)'/);
+          return inner ? (inner[1]||inner[2]) : 'Program ran with no captured output.';
+        }
+      }
+      return /^node /i.test(c) ? 'Server running on port 3000 (demo)' : 'Hello from your Python app! (demo)';
+    }
+    return 'command not found (demo terminal): ' + c;
+  }
+
+  function loadCurrentProject(){
+    renderFileTree();
+    var proj = getCurrentProject();
+    if(proj){
+      var first = Object.keys(proj.files)[0];
+      openWsFile(currentFile && proj.files[currentFile] !== undefined ? currentFile : first);
+      document.getElementById('wsSettingsName').value = proj.name;
+      document.getElementById('wsSettingsDesc').value = proj.desc || '';
+      document.getElementById('wsSettingsVisibility').value = proj.visibility || 'private';
+    }
+  }
+
+  function initWorkspace(){
+    seedProjectsIfEmpty();
+    renderProjectSelect();
+    loadCurrentProject();
+
+    document.getElementById('wsProjectSelect').addEventListener('change', function(){
+      currentProjectId = this.value; currentFile = null; loadCurrentProject();
+    });
+    document.getElementById('wsFileTree').addEventListener('click', function(e){
+      var node = e.target.closest('.file-tree-node'); if(!node) return;
+      openWsFile(node.dataset.fn);
+    });
+    document.getElementById('wsEditorArea').addEventListener('input', function(){
+      var proj = getCurrentProject(); if(!proj || !currentFile) return;
+      proj.files[currentFile] = this.value;
+    });
+    document.getElementById('wsNewFile').addEventListener('click', function(){
+      var proj = getCurrentProject(); if(!proj) return;
+      var fn = window.prompt('New file name (e.g. utils.js):');
+      if(!fn) return;
+      proj.files[fn] = '';
+      openWsFile(fn);
+    });
+    document.getElementById('wsNewProject').addEventListener('click', function(){
+      var name = window.prompt('Project name:', 'New Project');
+      if(!name) return;
+      var typeInput = (window.prompt('Type: blank, website, python, or api?', 'website') || 'website').toLowerCase();
+      var typeMap = {blank:{'README.md':'# ' + name}, website: projectTemplates.web(), python: projectTemplates.cli(), api: projectTemplates.api()};
+      var files = typeMap[typeInput] || typeMap.website;
+      var projects = loadProjects() || [];
+      var proj = {id:'p'+Date.now(), name:name, desc:'', visibility:'private', files: Object.assign({}, files)};
+      projects.unshift(proj);
+      saveProjects(projects);
+      currentProjectId = proj.id; currentFile = null;
+      renderProjectSelect(); loadCurrentProject();
+      refreshDashboardExtras();
+    });
+    document.getElementById('wsSaveProject').addEventListener('click', function(){
+      var projects = loadProjects() || [];
+      saveProjects(projects);
+      var status = document.getElementById('wsSaveStatus');
+      status.textContent = 'Saved ✓';
+      setTimeout(function(){ status.textContent=''; }, 1800);
+      refreshDashboardExtras();
+    });
+    document.getElementById('wsTabbar').addEventListener('click', function(e){
+      var btn = e.target.closest('button'); if(!btn) return;
+      this.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.ws-panel').forEach(function(p){ p.classList.remove('active'); });
+      document.getElementById('wpanel-'+btn.dataset.wtab).classList.add('active');
+      if(btn.dataset.wtab === 'preview') refreshPreview();
+      if(btn.dataset.wtab === 'assistant' && !wsAssistSeeded){ seedWsAssistant(); wsAssistSeeded = true; }
+    });
+    document.getElementById('wsExplainFile').addEventListener('click', function(){
+      document.querySelector('[data-wtab="assistant"]').click();
+      wsAssistantAction('explain');
+    });
+    document.getElementById('wsTermForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var input = document.getElementById('wsTermInput');
+      var cmd = input.value.trim(); if(!cmd) return;
+      termLine('$ ' + cmd);
+      var out = termRespond(cmd);
+      if(out !== null && out !== undefined) termLine(out);
+      input.value = '';
+    });
+    document.getElementById('wsSettingsSave').addEventListener('click', function(){
+      var proj = getCurrentProject(); if(!proj) return;
+      proj.name = document.getElementById('wsSettingsName').value || proj.name;
+      proj.desc = document.getElementById('wsSettingsDesc').value;
+      proj.visibility = document.getElementById('wsSettingsVisibility').value;
+      var projects = loadProjects();
+      saveProjects(projects);
+      renderProjectSelect();
+      refreshDashboardExtras();
+    });
+    document.getElementById('wsAssistQuick').addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      wsAssistantAction(b.dataset.wq);
+    });
+  }
+
+  var wsAssistSeeded = false;
+  function seedWsAssistant(){
+    var proj = getCurrentProject();
+    var body = document.getElementById('wsAssistBody');
+    body.innerHTML = '';
+    body.appendChild(el('<div class="msg bot">I can see you\'re working on <strong>'+currentFile+'</strong> in <strong>'+(proj?proj.name:'this project')+'</strong>. Ask me to explain it, find a bug, or suggest an improvement.</div>'));
+  }
+  function wsAssistantAction(kind){
+    var body = document.getElementById('wsAssistBody');
+    var proj = getCurrentProject();
+    var texts = {
+      explain: 'Looking at ' + currentFile + ': it looks like a standard ' + (currentFile && currentFile.split('.').pop()) + ' file. The structure runs top to bottom — start reading from any function definitions first, since those are the reusable building blocks.',
+      bug: 'Scanning ' + currentFile + ' — check that every bracket you open is closed, and that any variable used is defined earlier in the file. Paste the exact error into the AI Debugger tool for a deeper check.',
+      improve: 'One general improvement for ' + currentFile + ': extract repeated code into a small function, and give variables names that describe what they hold rather than their type.',
+      test: 'For ' + currentFile + ', start with one test per function: one "normal" input, one edge case (empty or zero), and one that should fail on purpose to confirm your error handling works.'
+    };
+    body.appendChild(el('<div class="msg user">'+ (kind==='explain'?'Explain current file':kind==='bug'?'Find a bug':kind==='improve'?'Suggest improvement':'Write a test') +'</div>'));
+    setTimeout(function(){ body.appendChild(el('<div class="msg bot">'+texts[kind]+'</div>')); body.scrollTop = body.scrollHeight; }, 400);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  /* ================= DASHBOARD EXTRAS ================= */
+  function refreshDashboardExtras(){
+    var projects = loadProjects() || [];
+    var dp = document.getElementById('dashProjects');
+    if(dp) dp.innerHTML = projects.length ? projects.slice(0,3).map(function(p){ return '<div style="padding:6px 0;border-bottom:1px solid var(--line-soft);">'+p.name+'</div>'; }).join('') : '<p>No projects yet.</p>';
+    var rf = loadJSON('innova_recent_files', []);
+    var drf = document.getElementById('dashRecentFiles');
+    if(drf) drf.innerHTML = rf.length ? rf.slice(0,4).map(function(r){ return '<div style="padding:6px 0;border-bottom:1px solid var(--line-soft);">'+r.file+' <span style="color:var(--text-faint);">— '+r.project+'</span></div>'; }).join('') : '<p>Nothing opened yet.</p>';
+    var dt = document.getElementById('dashTools');
+    if(dt) dt.innerHTML = toolsList.slice(0,4).map(function(t){ return '<div style="padding:6px 0;border-bottom:1px solid var(--line-soft);">'+t.title+'</div>'; }).join('');
+    var log = loadJSON('innova_ai_log', []);
+    var da = document.getElementById('dashAiLog');
+    if(da) da.innerHTML = log.length ? log.slice(0,4).map(function(l){ return '<div style="padding:6px 0;border-bottom:1px solid var(--line-soft);"><strong style="color:var(--text-hi);">'+l.tool+'</strong><br><span style="font-size:0.8rem;">'+escapeHtml(l.input)+'</span></div>'; }).join('') : '<p>No AI tool usage yet — try one above.</p>';
+  }
+
+  /* ---------- init ---------- */
+  renderLanguages('');
+  renderCourses('beginner');
+  renderProjects('');
+  updateAuthUI();
+  renderTools();
+  initWorkspace();
+  refreshDashboardExtras();
+})();
+</script>
+</body>
+</html>
